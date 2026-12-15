@@ -1,0 +1,424 @@
+{
+  "step": "step_11b_qed_planck_thermalization",
+  "status": "PASS",
+  "scope": "Pure QED free-free bremsstrahlung + double-Compton + Kompaneets multi-frequency (0.1 - 1000 GHz) Planckian thermalization on TEP's static 3-space under Rule 6 matter-unit scaling (n_e_tilde = n_{e,0}(1+z)^3), verified on both Paper 0 Step 87's master-potential p = 1/3 temporal-horizon floor (u_s = 10, R_tilde -> 0) at k_B T_max = 70.5 eV (1,135x below 80 keV BBN) and the undecelerated conformal-isomorphism rate at k_B T_max = 1.17 keV (68x below 80 keV BBN).",
+  "dual_frame_step19_compatibility": {
+    "step_19_artifact": "results/step_19_eternal_surface_reconciliation.json",
+    "step_19_sha256": "4a8d92d328bbfc6a5eb0405aed35e4f363b026c815e3290cbc5a7ae53221a517",
+    "stromgren_front_z": 1080.0,
+    "path_jacobian_J_at_front": 41500000.0,
+    "sound_horizon_unchanged": false
+  },
+  "horizon_depth_evaluations": {
+    "step87_horizon_z3e5_70eV": {
+      "branch": "step87_horizon",
+      "z_max": 300000.0,
+      "k_B_T_max_eV": 70.46,
+      "ratio_below_80keV_hot_BBN_barrier": 1135.4,
+      "zero_hot_BBN_nuclear_burning": true,
+      "kompaneets_y_therm": 19224.628901335116,
+      "chemical_potential_damping_depth_tau_mu": 139.7235980215978,
+      "residual_mu_from_unit_injection": 2.083590590796349e-61,
+      "passes_COBE_FIRAS_mu_9e5": true,
+      "post_front_edge_distortion_step18b": 1.34e-16,
+      "passes_COBE_FIRAS_y_1p5e5": true,
+      "rayleigh_jeans_1GHz_tau_ff": 1319.1984964552273,
+      "rayleigh_jeans_10GHz_tau_ff": 6.409647627508586,
+      "rayleigh_jeans_30GHz_tau_ff": 0.4295707431686262,
+      "frequency_ledger": [
+        {
+          "nu_obs_ghz": 0.1,
+          "x_dimensionless": 0.00176,
+          "tau_free_free": 196091.47675734496,
+          "tau_double_compton": 59171.938245520716,
+          "tau_qed_abs_total": 255263.4150028657,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 0.4,
+          "x_dimensionless": 0.00704,
+          "tau_free_free": 9854.401862486364,
+          "tau_double_compton": 3688.069804155626,
+          "tau_qed_abs_total": 13542.47166664199,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1.0,
+          "x_dimensionless": 0.01761,
+          "tau_free_free": 1319.1984964552273,
+          "tau_double_compton": 586.8522638781236,
+          "tau_qed_abs_total": 1906.0507603333508,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 2.3,
+          "x_dimensionless": 0.0405,
+          "tau_free_free": 204.21288796495742,
+          "tau_double_compton": 109.62457458444706,
+          "tau_qed_abs_total": 313.83746254940445,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 5.0,
+          "x_dimensionless": 0.08804,
+          "tau_free_free": 34.04879753644307,
+          "tau_double_compton": 22.633747676334163,
+          "tau_qed_abs_total": 56.68254521277723,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 10.0,
+          "x_dimensionless": 0.17609,
+          "tau_free_free": 6.409647627508586,
+          "tau_double_compton": 5.4095166902334,
+          "tau_qed_abs_total": 11.819164317741986,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 30.0,
+          "x_dimensionless": 0.52826,
+          "tau_free_free": 0.4295707431686262,
+          "tau_double_compton": 0.5053105611241322,
+          "tau_qed_abs_total": 0.9348813042927584,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 60.0,
+          "x_dimensionless": 1.05652,
+          "tau_free_free": 0.08535731598458504,
+          "tau_double_compton": 0.09924824290650215,
+          "tau_qed_abs_total": 0.1846055588910872,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 100.0,
+          "x_dimensionless": 1.76087,
+          "tau_free_free": 0.02340495613623733,
+          "tau_double_compton": 0.026795887821957992,
+          "tau_qed_abs_total": 0.050200843958195324,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 160.0,
+          "x_dimensionless": 2.81739,
+          "tau_free_free": 0.006487848944161612,
+          "tau_double_compton": 0.007257369463796125,
+          "tau_qed_abs_total": 0.013745218407957737,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 300.0,
+          "x_dimensionless": 5.2826,
+          "tau_free_free": 0.0010414719301544736,
+          "tau_double_compton": 0.0011035846992068239,
+          "tau_qed_abs_total": 0.0021450566293612977,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 600.0,
+          "x_dimensionless": 10.5652,
+          "tau_free_free": 0.00013084522208785197,
+          "tau_double_compton": 0.0001234620025082502,
+          "tau_qed_abs_total": 0.0002543072245961022,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1000.0,
+          "x_dimensionless": 17.60867,
+          "tau_free_free": 2.8263296479248948e-05,
+          "tau_double_compton": 2.284864631532237e-05,
+          "tau_qed_abs_total": 5.1111942794571314e-05,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        }
+      ]
+    },
+    "step87_horizon_z5e5_117eV_canonical": {
+      "branch": "step87_horizon",
+      "z_max": 500000.0,
+      "k_B_T_max_eV": 117.433,
+      "ratio_below_80keV_hot_BBN_barrier": 681.2,
+      "zero_hot_BBN_nuclear_burning": true,
+      "kompaneets_y_therm": 492380.4396725537,
+      "chemical_potential_damping_depth_tau_mu": 3060.806171654748,
+      "residual_mu_from_unit_injection": 9.85967654375977e-305,
+      "passes_COBE_FIRAS_mu_9e5": true,
+      "post_front_edge_distortion_step18b": 1.34e-16,
+      "passes_COBE_FIRAS_y_1p5e5": true,
+      "rayleigh_jeans_1GHz_tau_ff": 15626.273368853437,
+      "rayleigh_jeans_10GHz_tau_ff": 75.92406017335954,
+      "rayleigh_jeans_30GHz_tau_ff": 5.088385017153714,
+      "frequency_ledger": [
+        {
+          "nu_obs_ghz": 0.1,
+          "x_dimensionless": 0.00176,
+          "tau_free_free": 2322758.121197146,
+          "tau_double_compton": 2527370.0539812203,
+          "tau_qed_abs_total": 4850128.175178366,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 0.4,
+          "x_dimensionless": 0.00704,
+          "tau_free_free": 116728.1328803248,
+          "tau_double_compton": 157520.6367357913,
+          "tau_qed_abs_total": 274248.76961611613,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1.0,
+          "x_dimensionless": 0.01761,
+          "tau_free_free": 15626.273368853437,
+          "tau_double_compton": 25063.267142088833,
+          "tau_qed_abs_total": 40689.54051094227,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 2.3,
+          "x_dimensionless": 0.0405,
+          "tau_free_free": 2418.95849741955,
+          "tau_double_compton": 4681.155422230783,
+          "tau_qed_abs_total": 7100.113919650334,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 5.0,
+          "x_dimensionless": 0.08804,
+          "tau_free_free": 403.3174837712989,
+          "tau_double_compton": 966.2047930949486,
+          "tau_qed_abs_total": 1369.5222768662475,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 10.0,
+          "x_dimensionless": 0.17609,
+          "tau_free_free": 75.92406017335954,
+          "tau_double_compton": 230.79476826502037,
+          "tau_qed_abs_total": 306.7188284383799,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 30.0,
+          "x_dimensionless": 0.52826,
+          "tau_free_free": 5.088385017153714,
+          "tau_double_compton": 21.51022838246651,
+          "tau_qed_abs_total": 26.598613399620227,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 60.0,
+          "x_dimensionless": 1.05652,
+          "tau_free_free": 1.011081165715988,
+          "tau_double_compton": 4.210545147421545,
+          "tau_qed_abs_total": 5.2216263131375324,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 100.0,
+          "x_dimensionless": 1.76087,
+          "tau_free_free": 0.2772382198384966,
+          "tau_double_compton": 1.131676678936669,
+          "tau_qed_abs_total": 1.4089148987751656,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 160.0,
+          "x_dimensionless": 2.81739,
+          "tau_free_free": 0.0768503765352323,
+          "tau_double_compton": 0.30443321482400615,
+          "tau_qed_abs_total": 0.38128359135923845,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 300.0,
+          "x_dimensionless": 5.2826,
+          "tau_free_free": 0.012336524890159762,
+          "tau_double_compton": 0.04556775043483083,
+          "tau_qed_abs_total": 0.05790427532499059,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 600.0,
+          "x_dimensionless": 10.5652,
+          "tau_free_free": 0.001549898074358902,
+          "tau_double_compton": 0.004928274392104387,
+          "tau_qed_abs_total": 0.006478172466463289,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1000.0,
+          "x_dimensionless": 17.60867,
+          "tau_free_free": 0.00033478661344478456,
+          "tau_double_compton": 0.0008718863127140476,
+          "tau_qed_abs_total": 0.0012066729261588321,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        }
+      ]
+    },
+    "undecelerated_iso_z5e6_1p17keV_conservative": {
+      "branch": "isomorphism",
+      "z_max": 5000000.0,
+      "k_B_T_max_eV": 1174.327,
+      "ratio_below_80keV_hot_BBN_barrier": 68.1,
+      "zero_hot_BBN_nuclear_burning": true,
+      "kompaneets_y_therm": 1201.8611650102514,
+      "chemical_potential_damping_depth_tau_mu": 14.406346685264161,
+      "residual_mu_from_unit_injection": 5.538639902722334e-07,
+      "passes_COBE_FIRAS_mu_9e5": true,
+      "post_front_edge_distortion_step18b": 1.34e-16,
+      "passes_COBE_FIRAS_y_1p5e5": true,
+      "rayleigh_jeans_1GHz_tau_ff": 3.578663572547167,
+      "rayleigh_jeans_10GHz_tau_ff": 0.017387809748922685,
+      "rayleigh_jeans_30GHz_tau_ff": 0.0011653205901464973,
+      "frequency_ledger": [
+        {
+          "nu_obs_ghz": 0.1,
+          "x_dimensionless": 0.00176,
+          "tau_free_free": 531.9483206235649,
+          "tau_double_compton": 46598.63216608942,
+          "tau_qed_abs_total": 47130.580486712985,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 0.4,
+          "x_dimensionless": 0.00704,
+          "tau_free_free": 26.7325873015182,
+          "tau_double_compton": 2903.4780642625146,
+          "tau_qed_abs_total": 2930.210651564033,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1.0,
+          "x_dimensionless": 0.01761,
+          "tau_free_free": 3.578663572547167,
+          "tau_double_compton": 461.71320251301955,
+          "tau_qed_abs_total": 465.2918660855667,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 2.3,
+          "x_dimensionless": 0.0405,
+          "tau_free_free": 0.553979727212077,
+          "tau_double_compton": 86.12984239169872,
+          "tau_qed_abs_total": 86.6838221189108,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 5.0,
+          "x_dimensionless": 0.08804,
+          "tau_free_free": 0.09236607816042793,
+          "tau_double_compton": 17.732124230334268,
+          "tau_qed_abs_total": 17.824490308494696,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 10.0,
+          "x_dimensionless": 0.17609,
+          "tau_free_free": 0.017387809748922685,
+          "tau_double_compton": 4.215646311180997,
+          "tau_qed_abs_total": 4.233034120929919,
+          "direct_qed_optically_thick": true,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 30.0,
+          "x_dimensionless": 0.52826,
+          "tau_free_free": 0.0011653205901464973,
+          "tau_double_compton": 0.3855444194798853,
+          "tau_qed_abs_total": 0.38670974007003184,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 60.0,
+          "x_dimensionless": 1.05652,
+          "tau_free_free": 0.0002315535669463218,
+          "tau_double_compton": 0.073361569733162,
+          "tau_qed_abs_total": 0.07359312330010832,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 100.0,
+          "x_dimensionless": 1.76087,
+          "tau_free_free": 6.34919340545652e-05,
+          "tau_double_compton": 0.01898805006279364,
+          "tau_qed_abs_total": 0.019051541996848206,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 160.0,
+          "x_dimensionless": 2.81739,
+          "tau_free_free": 1.7599950836092965e-05,
+          "tau_double_compton": 0.00482779852036446,
+          "tau_qed_abs_total": 0.004845398471200553,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 300.0,
+          "x_dimensionless": 5.2826,
+          "tau_free_free": 2.8252591769086334e-06,
+          "tau_double_compton": 0.0006338993680639778,
+          "tau_qed_abs_total": 0.0006367246272408864,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 600.0,
+          "x_dimensionless": 10.5652,
+          "tau_free_free": 3.549511549519356e-07,
+          "tau_double_compton": 5.19391425608287e-05,
+          "tau_qed_abs_total": 5.229409371578064e-05,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        },
+        {
+          "nu_obs_ghz": 1000.0,
+          "x_dimensionless": 17.60867,
+          "tau_free_free": 7.667142573477122e-08,
+          "tau_double_compton": 6.391559622518661e-06,
+          "tau_qed_abs_total": 6.468231048253432e-06,
+          "direct_qed_optically_thick": false,
+          "equilibrated_via_qed_plus_kompaneets": true
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "rayleigh_jeans_cm_wave_closed_without_whiskers": true,
+    "cobe_firas_blackbody_closed_both_branches": true,
+    "strictly_sub_nuclear_no_hot_BBN_both_branches": true
+  }
+}

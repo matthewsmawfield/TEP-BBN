@@ -1,0 +1,10 @@
+[14:01:14] [INFO] ================================================================================
+[14:01:14] [INFO] Script: step_24_gate9_dh_plateau
+[14:01:14] [INFO] Started: 2026-12-05T14:01:14.520382
+[14:01:14] [INFO] ================================================================================
+[14:01:14] [SUCCESS] === STEP 24 / GATE 9: D/H PLATEAU STRUCTURE ===
+[14:01:14] [PROCESS] slope = 0.0151 ± 0.0187 dex/dex
+[14:01:14] [WARNING] skin model trend -0.58 dex -> excluded
+[14:01:14] [PROCESS] sigma_eps_max = 0.08 dex
+[14:01:14] [SUCCESS] benchmark eps (unsat) = 2.38e-05 vs plateau 2.44e-05
+[14:01:14] [SUCCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-BBN/results/gate9_dh_plateau_structure.json

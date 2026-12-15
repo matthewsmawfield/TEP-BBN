@@ -1,0 +1,305 @@
+{
+  "step": "step_22_spallation_coproduction",
+  "observed_abundances": {
+    "D_H": 1.7e-05,
+    "He3_H": 1e-05,
+    "Li6_H": 7.1e-12,
+    "Li7_H": 1.6e-10
+  },
+  "observed_ratio_bounds": {
+    "He3_H": 0.5882352941176471,
+    "Li6_H": 4.1764705882352943e-07,
+    "Li7_H": 9.411764705882352e-06
+  },
+  "channels": {
+    "A_gcr_spallation": {
+      "mechanism": "hadronic spallation (p,alpha + C,N,O; alpha+alpha fusion)",
+      "implied_ratios": {
+        "He3_D": [
+          1.0,
+          3.0
+        ],
+        "Li6_D": [
+          0.3,
+          1.0
+        ],
+        "Li7_D": [
+          0.5,
+          3.0
+        ]
+      },
+      "basis": "ELS76 / RAFOS / Vangioni-Flam GCR production hierarchy: D and Li co-produced per spall event within a factor of a few",
+      "supply_shortfall_x": 120.0,
+      "implied_at_full_supply": {
+        "He3_D": {
+          "ratio_range": [
+            1.0,
+            3.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            1.7e-05,
+            5.1e-05
+          ],
+          "observed_ratio_bound": 0.5882352941176471,
+          "overproduction_factor_range": [
+            1.7,
+            5.1
+          ]
+        },
+        "Li6_D": {
+          "ratio_range": [
+            0.3,
+            1.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            5.0999999999999995e-06,
+            1.7e-05
+          ],
+          "observed_ratio_bound": 4.1764705882352943e-07,
+          "overproduction_factor_range": [
+            718309.8591549295,
+            2394366.1971830986
+          ]
+        },
+        "Li7_D": {
+          "ratio_range": [
+            0.5,
+            3.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            8.5e-06,
+            5.1e-05
+          ],
+          "observed_ratio_bound": 9.411764705882352e-06,
+          "overproduction_factor_range": [
+            53125.00000000001,
+            318750.0
+          ]
+        }
+      },
+      "worst_overproduction_factor": 2394366.1971830986,
+      "verdict": "EXCLUDED as sole source \u2014 even minimum co-production overproduces"
+    },
+    "B_vmo_nu_process": {
+      "mechanism": "nubar_e+p -> n+e+ irradiation; n+p -> D+gamma in cool envelope",
+      "implied_ratios": {
+        "He3_D": [
+          1.0,
+          3.0
+        ],
+        "Li6_D": [
+          0.0,
+          0.0001
+        ],
+        "Li7_D": [
+          0.0,
+          0.0001
+        ]
+      },
+      "basis": "4He nu-breakup yields 3He/3H per liberated neutron (FWW86, FS97); 7Li needs the hot He shell \u2014 disjoint from the <5e5 K D-survival zone; ceiling reflects unresolved envelope contamination, not a documented yield",
+      "supply_shortfall_x": null,
+      "implied_at_full_supply": {
+        "He3_D": {
+          "ratio_range": [
+            1.0,
+            3.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            1.7e-05,
+            5.1e-05
+          ],
+          "observed_ratio_bound": 0.5882352941176471,
+          "overproduction_factor_range": [
+            1.7,
+            5.1
+          ]
+        },
+        "Li6_D": {
+          "ratio_range": [
+            0.0,
+            0.0001
+          ],
+          "implied_abundance_range_at_full_supply": [
+            0.0,
+            1.7000000000000001e-09
+          ],
+          "observed_ratio_bound": 4.1764705882352943e-07,
+          "overproduction_factor_range": [
+            0.0,
+            239.43661971830986
+          ]
+        },
+        "Li7_D": {
+          "ratio_range": [
+            0.0,
+            0.0001
+          ],
+          "implied_abundance_range_at_full_supply": [
+            0.0,
+            1.7000000000000001e-09
+          ],
+          "observed_ratio_bound": 9.411764705882352e-06,
+          "overproduction_factor_range": [
+            0.0,
+            10.625000000000002
+          ]
+        }
+      },
+      "worst_overproduction_factor": 239.43661971830986,
+      "verdict": "CONDITIONAL \u2014 viable only if co-product stays near documented floor; resolved budget required"
+    },
+    "C_horizon_photodisintegration": {
+      "mechanism": "gamma+4He -> 3He+n / 3H+p; n+p -> D+gamma",
+      "implied_ratios": {
+        "He3_D": [
+          1.0,
+          2.0
+        ],
+        "Li6_D": [
+          0.0,
+          0.0
+        ],
+        "Li7_D": [
+          0.0,
+          0.0
+        ]
+      },
+      "basis": "breakup-only zone: no fusion channel exists, so no Li/Be/B synthesis is possible; every neutron carries one companion 3He",
+      "supply_shortfall_x": null,
+      "implied_at_full_supply": {
+        "He3_D": {
+          "ratio_range": [
+            1.0,
+            2.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            1.7e-05,
+            3.4e-05
+          ],
+          "observed_ratio_bound": 0.5882352941176471,
+          "overproduction_factor_range": [
+            1.7,
+            3.4
+          ]
+        },
+        "Li6_D": {
+          "ratio_range": [
+            0.0,
+            0.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            0.0,
+            0.0
+          ],
+          "observed_ratio_bound": 4.1764705882352943e-07,
+          "overproduction_factor_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "Li7_D": {
+          "ratio_range": [
+            0.0,
+            0.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            0.0,
+            0.0
+          ],
+          "observed_ratio_bound": 9.411764705882352e-06,
+          "overproduction_factor_range": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "worst_overproduction_factor": 3.4,
+      "verdict": "VIABLE within co-production bounds"
+    },
+    "D_vmo_freezeout_ejecta": {
+      "mechanism": "partial-burning / NSE-freezeout envelope ejecta (WFH67, FWW86)",
+      "implied_ratios": {
+        "He3_D": [
+          0.5,
+          2.0
+        ],
+        "Li6_D": [
+          0.0,
+          0.0001
+        ],
+        "Li7_D": [
+          1e-05,
+          0.001
+        ]
+      },
+      "basis": "envelope freezeout is H/He-rich; interior 3He(a,g)7Be is sequestered with the metals (E_Z ~ 0); residual 7Li tracks envelope contamination \u2014 stellar-structure output",
+      "supply_shortfall_x": null,
+      "implied_at_full_supply": {
+        "He3_D": {
+          "ratio_range": [
+            0.5,
+            2.0
+          ],
+          "implied_abundance_range_at_full_supply": [
+            8.5e-06,
+            3.4e-05
+          ],
+          "observed_ratio_bound": 0.5882352941176471,
+          "overproduction_factor_range": [
+            0.85,
+            3.4
+          ]
+        },
+        "Li6_D": {
+          "ratio_range": [
+            0.0,
+            0.0001
+          ],
+          "implied_abundance_range_at_full_supply": [
+            0.0,
+            1.7000000000000001e-09
+          ],
+          "observed_ratio_bound": 4.1764705882352943e-07,
+          "overproduction_factor_range": [
+            0.0,
+            239.43661971830986
+          ]
+        },
+        "Li7_D": {
+          "ratio_range": [
+            1e-05,
+            0.001
+          ],
+          "implied_abundance_range_at_full_supply": [
+            1.7e-10,
+            1.7e-08
+          ],
+          "observed_ratio_bound": 9.411764705882352e-06,
+          "overproduction_factor_range": [
+            1.0625000000000002,
+            106.25000000000001
+          ]
+        }
+      },
+      "worst_overproduction_factor": 239.43661971830986,
+      "verdict": "CONDITIONAL \u2014 viable only if co-product stays near documented floor; resolved budget required"
+    }
+  },
+  "derived_viability_conditions": {
+    "deuterium_photodissociation": {
+      "threshold_MeV": 2.2246,
+      "condition": "tau_pd = n_gamma(>2.22 MeV) * sigma_pd * R_zone <~ 1 over the deuteron residence time \u2014 equivalently t_pd > t_esc; a dilute/hard-cutoff radiation field, not a thermal bath",
+      "note": "the same 19.8-20.6 MeV photons that liberate neutrons photodissociate D at 2.22 MeV; production and survival zones must be geometrically or spectrally separated"
+    },
+    "neutron_capture_efficiency": {
+      "tau_n_s": 879.4,
+      "condition": "eta_n ~ O(1) requires n_p sigma_np v > max(1/tau_n, 1/t_esc) in an H-rich capture zone",
+      "note": "880 s mean life transports liberated neutrons to cooler gas before capture \u2014 the mechanism that lets Channels B/C place D in the <5e5 K zone while the neutron source sits hotter"
+    },
+    "zone_separation": {
+      "condition": "T_capture < T_D_burn = 5e5 K while the Li/3He source zones sit hotter \u2014 the spatial/spectral separation is the load-bearing structure",
+      "T_D_burn_K": 500000.0
+    }
+  },
+  "verdict": "Co-production audit of the Gate-13/15 deuterium channels. Channel A (GCR spallation) is excluded as sole source by the ELS lithium constraint \u2014 supplying D/H=1.7e-5 would carry 7Li/D ~ 0.5-3, i.e. 7Li/H ~ 1e-5-5e-5, ~5 orders above the Spite plateau \u2014 consistent with its independent 120x supply shortfall. Channel C (horizon-adjacent photodisintegration) is the only channel that evades the lithium constraint by construction: a breakup-only zone synthesizes no Li/Be/B; its binding requirements are the derived survival inequality tau_pd<1 and the neutron-capture efficiency eta_n~O(1). Channels B and D carry order-unity 3He/D tension (implied 1-3 vs observed ~0.6) \u2014 a resolved envelope-structure budget, not an exclusion. The decisive structural requirement across all viable channels is zone separation: deuterium production at <5e5 K fed by neutron liberation or freezeout at higher temperature."
+}

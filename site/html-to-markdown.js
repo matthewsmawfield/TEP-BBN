@@ -84,6 +84,10 @@ class HTMLToMarkdownConverter {
             })
             .replace(/<blockquote[^>]*>\s*<p\b[^>]*>([\s\S]*?)<\/p>\s*<\/blockquote>/gi, '\n> $1\n\n')
             .replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, '\n\n$1\n\n')
+            .replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (match, items) => {
+                let idx = 1;
+                return '\n' + items.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (m, item) => `${idx++}. ${item.trim()}\n`) + '\n';
+            })
             .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '\n- $1')
             .replace(/<\/?ul[^>]*>/gi, '\n')
             .replace(/<(strong|b)[^>]*>([\s\S]*?)<\/(strong|b)>/gi, '**$2**')

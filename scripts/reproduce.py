@@ -154,6 +154,99 @@ def verify_sightline(sightline_id, verbose=True):
     return len(errors) == 0, errors, warnings
 
 
+def verify_checksum_manifest(verbose=True):
+    """Validate the canonical SHA-256 checksum manifest against current files.
+
+    Reports covered-ok, mismatched, missing, uncovered-in-scope, and
+    circular/legacy-manifest conditions. Returns (ok, errors, warnings).
+    """
+    project_root = Path(__file__).resolve().parent.parent
+    out_dir = project_root / "results"
+    manifest_path = out_dir / "checksums_sha256.json"
+    legacy_path = out_dir / "checksum_manifest.json"
+    errors = []
+    warnings = []
+    checks = []
+
+    # 1. Canonical manifest exists
+    if not manifest_path.exists():
+        errors.append("  ✗ Canonical checksum manifest missing: results/checksums_sha256.json")
+        return False, errors, warnings
+
+    with open(manifest_path) as f:
+        manifest = json.load(f)
+
+    # 2. Legacy manifest should not exist (circular reference hazard)
+    if legacy_path.exists():
+        warnings.append(
+            "  ⚠ Legacy checksum_manifest.json exists — circular reference hazard, "
+            "should be removed or quarantined"
+        )
+
+    # 3. Manifest must not reference itself
+    if "results/checksums_sha256.json" in manifest:
+        errors.append(
+            "  ✗ Circular manifest: checksums_sha256.json hashes itself"
+        )
+
+    covered_ok = 0
+    mismatched = []
+    missing = []
+    uncovered = []
+
+    # 4. Validate each covered file
+    for rel_path, expected_hash in manifest.items():
+        f = project_root / rel_path
+        if not f.exists():
+            missing.append(rel_path)
+            continue
+        if f.name in ("checksums_sha256.json", "checksum_manifest.json"):
+            continue  # skip manifests
+        with open(f, "rb") as fb:
+            actual_hash = hashlib.sha256(fb.read()).hexdigest()
+        if actual_hash == expected_hash:
+            covered_ok += 1
+        else:
+            mismatched.append((rel_path, expected_hash, actual_hash))
+
+    # 5. Detect uncovered in-scope files (recursive scan)
+    in_scope_extensions = {".json", ".jsonl", ".png"}
+    for f in sorted(out_dir.rglob("*")):
+        if not f.is_file():
+            continue
+        if f.name in ("checksums_sha256.json", "checksum_manifest.json"):
+            continue
+        if f.suffix.lower() not in in_scope_extensions:
+            continue
+        rel = f.relative_to(project_root).as_posix()
+        if rel not in manifest:
+            uncovered.append(rel)
+
+    if verbose:
+        print(f"\n{'='*60}")
+        print("  Checksum Manifest Validation")
+        print(f"{'='*60}")
+        print(f"  ✓ Covered OK: {covered_ok}")
+        if mismatched:
+            print(f"  ✗ Mismatched: {len(mismatched)}")
+            for rel_path, expected, actual in mismatched:
+                print(f"    - {rel_path}")
+        if missing:
+            print(f"  ✗ Missing: {len(missing)}")
+            for rel_path in missing:
+                print(f"    - {rel_path}")
+        if uncovered:
+            print(f"  ⚠ Uncovered in-scope: {len(uncovered)}")
+            for rel_path in uncovered:
+                print(f"    - {rel_path}")
+        if not mismatched and not missing and not uncovered:
+            print("  ✓ All covered files match")
+            print("  ✓ No uncovered in-scope files")
+
+    ok = (len(mismatched) == 0 and len(missing) == 0 and not errors)
+    return ok, errors, warnings
+
+
 def reproduce_sightline(sightline_id, skip_download=False):
     """Full reproduction of a single sightline."""
     info = SIGHTLINES[sightline_id]
@@ -262,6 +355,10 @@ def main():
             ok, errors, warnings = verify_sightline(sl)
             if not ok:
                 all_ok = False
+        # Validate the canonical checksum manifest (repository-level check)
+        manifest_ok, m_errors, m_warnings = verify_checksum_manifest()
+        if not manifest_ok:
+            all_ok = False
         print(f"\n{'='*60}")
         if all_ok:
             print("  ALL CHECKS PASSED ✓")

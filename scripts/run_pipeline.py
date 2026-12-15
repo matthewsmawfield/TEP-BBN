@@ -5,11 +5,23 @@ Runs all gates and analyses that validate the Temporal Equivalence Principle.
 Each step writes outputs to results/ and logs to logs/.
 
 Pipeline phases:
-  Phase 1 — Core Gates (1–8): Atomic embedding, spectroscopic fit, MC calibration,
-            TEP sign closure, amplitude, thermodynamics, helium, opacity, light elements
-  Phase 2 — Disformal Transport (Gate 4B closure + screening plot)
-  Phase 3 — Secondary Robustness Analyses (C2 scaffold, C3 perturbed MC, C4 kinematic)
-  Phase 4 — Manuscript Number Finalization + SHA-256 checksum manifest
+  Phase 1 — Core Gates (1–8 + 8B): atomic embedding, spectroscopic fit, MC
+            calibration, TEP sign closure, amplitude, thermodynamics, helium,
+            opacity, light elements, Gate 8B true-D injection calibration
+  Phase 2 — Disformal Transport (Gate 4B mechanistic/transport family,
+            Gate 8C systematics, Gate 9/9B, Gate 10 solvers)
+  Phase 3 — Core Ledgers & Audits (Gates 11–24, all sightline-independent;
+            never skipped by --skip-disformal)
+  Phase 4 — Global Downstream Stages (Gate 8 evidence, Gate 8D systematics,
+            Gate 5 population prediction, Gate 6 orphan search)
+  Phase 5 — Secondary Robustness Analyses (C2 scaffold, C3 perturbed MC, C4 kinematic)
+  Phase 6 — Manuscript Number Finalization + SHA-256 checksum manifest
+
+Sightline-dependent steps (step_02, step_03, step_08b, secondary_analyses)
+receive the per-sightline config; all other steps are sightline-independent.
+--all-sightlines runs the sightline-dependent steps once per ingested
+sightline, then a single shared global pass so the checksum manifest locks
+the union of all sightline outputs.
 
 Supports multiple sightlines via per-sightline configs in configs/sightlines/.
 By default, runs the Q1009+2956 sightline (backward compatible).
@@ -41,7 +53,7 @@ from scripts.lib.sightline_config import load_sightline_config, list_sightlines,
 # ─── Pipeline Definition ───────────────────────────────────────────────────
 
 # Steps that are sightline-dependent (accept sightline parameter)
-SIGHTLINE_STEPS = {"step_02_q1009", "step_03_significance", "secondary_analyses"}
+SIGHTLINE_STEPS = {"step_02_q1009", "step_03_significance", "step_08b_calibration", "secondary_analyses"}
 
 # Phase 1: Core Gates (sightline-dependent steps get sightline kwarg)
 CORE_STEPS = [
@@ -54,18 +66,13 @@ CORE_STEPS = [
     ("step_06_helium", "run_gate6", "Gate 6: Primordial Helium Synthesis", "core"),
     ("step_07_global_opacity", "run_step_07", "Gate 7: Global Opacity Boundary", "core"),
     ("step_08_light_elements", "run_gate8", "Gate 8: Light-Element Network", "core"),
+    ("step_08b_calibration", "run_gate8_calibration", "Gate 8B: True-D Injection Calibration (per sightline)", "core"),
 ]
 
-# Phase 2: Disformal Transport
-DISFORMAL_STEPS = [
-    ("step_09_disformal_transport", "run_gate4b_closure", "Gate 4B Closure: Disformal Transport Solver", "disformal"),
-    ("step_04h_disformal_clock", "run_disformal_clock", "Gate 4B-IV: Disformal Clock Closure (cosmological d0phi)", "disformal"),
-    ("step_09b_screening_plot", "main", "Gate 4B: Screening Function Plot", "disformal"),
-    ("step_08c_wavelength_systematics", "main", "Gate 8C: Wavelength-Systematics Sensitivity (literature-calibrated)", "disformal"),
-    ("step_10_covariant_transport", "run_covariant_transport", "Gate 10: Full Covariant Transport Solver (omega = -u^mu k_mu)", "disformal"),
-    ("step_10b_disformal_gate_test", "main", "Gate 10-b: Environment-Activated Disformal Gate Test", "disformal"),
-    ("step_10c_ambient_lapse_margin", "main", "Gate 10-c: Ambient-Lapse Margin Bound", "disformal"),
+# Phase 3: Core ledgers and audits (sightline-independent; never skipped by --skip-disformal)
+LEDGER_STEPS = [
     ("step_11_steady_state_budget", "run_step_11", "Gate 11: Steady-State Timescale & Thermalization Budget", "core"),
+    ("step_11b_qed_planck_thermalization", "main", "Gate 11B: Pure QED Multi-Frequency Planckian Thermalization", "core"),
     ("step_12_vmo_ionization_budget", "run_step_12", "Gate 12: VMO-Branch Ionization-Equilibrium Budget", "core"),
     ("step_13_deuterium_production_ledger", "main", "Gate 13: Deuterium Production Ledger", "core"),
     ("step_14_opacity_three_point", "run_step_14", "Gate 14: Species-Resolved Opacity Three-Point Test", "core"),
@@ -76,9 +83,37 @@ DISFORMAL_STEPS = [
     ("step_19_eternal_surface_reconciliation", "run_step_19", "Gate 19: Eternal-Surface Reconciliation vs TEP-TH Kernel", "core"),
     ("step_20_ambient_bath_front", "run_step_20", "Gate 20: Ambient-Bath Ionization Front", "core"),
     ("step_21_canonical_projection", "main", "Step 21: Canonical Screening-Projection Audit (Paper 0 sec.7 operator)", "core"),
+    ("step_22_spallation_coproduction", "main", "Gate 22: Light-Element Co-Production Ledger (ELS constraint)", "core"),
+    ("step_23_vmo_massband_remnant", "main", "Gate 23: VMO Mass-Band & Remnant Budget Audit", "core"),
+    ("step_24_gate9_dh_plateau", "main", "Gate 9: D/H Plateau Structure Test", "core"),
 ]
 
-# Phase 3: Secondary Robustness Analyses
+# Phase 2: Disformal Transport (only steps whose computation is disformal-sector)
+DISFORMAL_STEPS = [
+    ("step_04c_amplitude_mechanism", "run_gate4b_mechanism", "Gate 4B-II: Amplitude Mechanism", "disformal"),
+    ("step_04d_edge_transition_calc", "run_edge_transition_calc", "Gate 4B-III: Edge Transition Calculation", "disformal"),
+    ("step_04e_cavity_loop_profile", "run_cavity_loop_profile", "Gate 4B-0: Cavity-Loop Screening Profile", "disformal"),
+    ("step_04e_differential_transport", "run_differential_transport", "Gate 4B-0: Differential Transport", "disformal"),
+    ("step_04f_ct_transport_closure", "run_ct_transport_closure", "Gate 4B-0-II: CT Transport Closure", "disformal"),
+    ("step_04g_honest_transport", "run_honest_transport", "Gate 4B-0-III: Honest Transport (manuscript-cited)", "disformal"),
+    ("step_09_disformal_transport", "run_gate4b_closure", "Gate 4B Closure: Disformal Transport Solver", "disformal"),
+    ("step_04h_disformal_clock", "run_disformal_clock", "Gate 4B-IV: Disformal Clock Closure (cosmological d0phi)", "disformal"),
+    ("step_09b_screening_plot", "main", "Gate 4B: Screening Function Plot", "disformal"),
+    ("step_08c_wavelength_systematics", "main", "Gate 8C: Wavelength-Systematics Sensitivity (literature-calibrated)", "disformal"),
+    ("step_10_covariant_transport", "run_covariant_transport", "Gate 10: Full Covariant Transport Solver (omega = -u^mu k_mu)", "disformal"),
+    ("step_10b_disformal_gate_test", "main", "Gate 10-b: Environment-Activated Disformal Gate Test", "disformal"),
+    ("step_10c_ambient_lapse_margin", "main", "Gate 10-c: Ambient-Lapse Margin Bound", "disformal"),
+]
+
+# Phase 3: Global downstream stages (read all sightline outputs, no per-sightline kwarg)
+GLOBAL_STEPS = [
+    ("step_08_evidence", "run_gate8", "Gate 8: Multi-Pronged TEP Evidence (all sightlines)", "global"),
+    ("step_08d_parent_centroid_systematics", "main", "Gate 8D: Parent-Centroid Systematics", "global"),
+    ("step_05_population_prediction", "run_population_prediction", "Gate 5-Pop: Population Prediction (Gate 6 forecast)", "global"),
+    ("step_06_orphan_search", "run_orphan_search", "Gate 6: Orphan-Feature Search", "global"),
+]
+
+# Phase 3b: Secondary Robustness Analyses
 SECONDARY_STEPS = [
     ("secondary_analyses", "run_all_secondary_analyses", "Secondary Analyses (C2 + C3 + C4)", "secondary"),
 ]
@@ -130,25 +165,38 @@ def _run_step(step_module, func_name, description, phase, sightline, quick, n_si
 
 
 def _generate_checksum_manifest():
-    """Generate SHA-256 checksum manifest for all results and atomic data."""
+    """Generate SHA-256 checksum manifest for all results and atomic data.
+
+    Recursively covers .json, .jsonl, and .png artifacts under results/,
+    plus the two atomic input files. Excludes both checksum manifests from
+    their own hash set (no circular references).
+    """
     project_root = Path(__file__).resolve().parent.parent
     out_dir = project_root / "results"
     manifest_data = {}
 
+    # Atomic input files
     raw_files = [
         project_root / "data" / "raw" / "atomic" / "H_I" / "H_I_lines.txt",
         project_root / "data" / "raw" / "atomic" / "D_I" / "D_I_lines.txt",
     ]
-
     for f in raw_files:
         if f.exists():
             with open(f, "rb") as fb:
                 manifest_data[str(f.relative_to(project_root))] = hashlib.sha256(fb.read()).hexdigest()
 
-    for f in sorted(out_dir.glob("*.json")):
-        if f.name != "checksums_sha256.json":
-            with open(f, "rb") as fb:
-                manifest_data[f"results/{f.name}"] = hashlib.sha256(fb.read()).hexdigest()
+    # Recursive scan of all result artifacts
+    in_scope_extensions = {".json", ".jsonl", ".png"}
+    for f in sorted(out_dir.rglob("*")):
+        if not f.is_file():
+            continue
+        if f.name in ("checksums_sha256.json", "checksum_manifest.json"):
+            continue  # exclude manifests from their own hash set
+        if f.suffix.lower() not in in_scope_extensions:
+            continue
+        rel = f.relative_to(project_root)
+        with open(f, "rb") as fb:
+            manifest_data[f"{rel.as_posix()}"] = hashlib.sha256(fb.read()).hexdigest()
 
     manifest_path = out_dir / "checksums_sha256.json"
     with open(manifest_path, "w") as jf:
@@ -206,7 +254,7 @@ def _generate_pipeline_summary(sightline, completed, failed, skipped, step_timin
 
 
 def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disformal=False,
-                 n_sims=None, n_free=5):
+                 n_sims=None, n_free=5, run_sightline=True, run_global=True):
     """Run the complete TEP-BBN pipeline.
 
     Args:
@@ -216,6 +264,11 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
         skip_disformal: If True, skip Gate 4B closure and screening plot
         n_sims: Override MC simulation count (default: from config or 1000)
         n_free: C2 number of freed components (default: 5)
+        run_sightline: If False, skip all sightline-dependent steps (used by
+            --all-sightlines for the shared global pass)
+        run_global: If False, skip all sightline-independent steps, global
+            stages, finalization, summary, and manifest (used by
+            --all-sightlines for each per-sightline pass)
     """
     setup_step_logger("run_pipeline")
 
@@ -236,9 +289,14 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
         n_sims = 50 if quick else 1000
 
     # ─── Phase 1: Core Gates ───────────────────────────────────────────────
-    print_status("PHASE 1: CORE GATES (1–8)", "TITLE")
+    print_status("PHASE 1: CORE GATES", "TITLE")
 
     for step_module, func_name, description, phase in CORE_STEPS:
+        is_sightline_step = step_module in SIGHTLINE_STEPS
+        if is_sightline_step and not run_sightline:
+            continue
+        if not is_sightline_step and not run_global:
+            continue
         success, elapsed, _ = _run_step(
             step_module, func_name, description, phase, sightline, quick, n_sims, n_free
         )
@@ -253,7 +311,9 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
             sys.exit(1)
 
     # ─── Phase 2: Disformal Transport ──────────────────────────────────────
-    if skip_disformal:
+    if not run_global:
+        print_status("PHASE 2: DISFORMAL TRANSPORT — DEFERRED TO GLOBAL PASS", "TITLE")
+    elif skip_disformal:
         print_status("PHASE 2: DISFORMAL TRANSPORT — SKIPPED", "TITLE")
         for step_module, _, description, _ in DISFORMAL_STEPS:
             skipped.append(step_module)
@@ -275,15 +335,49 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
                 print_status(f"PIPELINE FAILED: {', '.join(failed)}", "ERROR")
                 sys.exit(1)
 
-    # ─── Phase 3: Secondary Robustness Analyses ────────────────────────────
-    if skip_secondary:
-        print_status("PHASE 3: SECONDARY ROBUSTNESS — SKIPPED", "TITLE")
+    # ─── Phase 3: Core Ledgers & Audits (sightline-independent) ───────────
+    if run_global:
+        print_status("PHASE 3: CORE LEDGERS & AUDITS (GATES 11–24)", "TITLE")
+        for step_module, func_name, description, phase in LEDGER_STEPS:
+            success, elapsed, _ = _run_step(
+                step_module, func_name, description, phase, sightline, quick, n_sims, n_free
+            )
+            step_timings[step_module] = {"elapsed": elapsed, "status": "OK" if success else "FAIL"}
+            if success:
+                completed.append(step_module)
+            else:
+                failed.append(step_module)
+                print_status(f"Ledger step {step_module} failed, continuing...", "WARNING")
+    else:
+        print_status("PHASE 3: CORE LEDGERS & AUDITS — DEFERRED TO GLOBAL PASS", "TITLE")
+
+    # ─── Phase 4: Global Downstream Stages (reads all sightline outputs) ────
+    if run_global:
+        print_status("PHASE 4: GLOBAL DOWNSTREAM STAGES", "TITLE")
+        for step_module, func_name, description, phase in GLOBAL_STEPS:
+            success, elapsed, _ = _run_step(
+                step_module, func_name, description, phase, sightline, quick, n_sims, n_free
+            )
+            step_timings[step_module] = {"elapsed": elapsed, "status": "OK" if success else "FAIL"}
+            if success:
+                completed.append(step_module)
+            else:
+                failed.append(step_module)
+                print_status(f"Global stage {step_module} failed, continuing...", "WARNING")
+    else:
+        print_status("PHASE 4: GLOBAL DOWNSTREAM STAGES — DEFERRED TO GLOBAL PASS", "TITLE")
+
+    # ─── Phase 5: Secondary Robustness Analyses (sightline-dependent) ──────
+    if not run_sightline:
+        print_status("PHASE 5: SECONDARY ROBUSTNESS — PER-SIGHTLINE, DEFERRED", "TITLE")
+    elif skip_secondary:
+        print_status("PHASE 5: SECONDARY ROBUSTNESS — SKIPPED", "TITLE")
         for step_module, _, description, _ in SECONDARY_STEPS:
             skipped.append(step_module)
             step_timings[step_module] = {"elapsed": 0, "status": "SKIPPED"}
             print_status(f"  [SKIP] {step_module}: {description}", "PROCESS")
     else:
-        print_status("PHASE 3: SECONDARY ROBUSTNESS ANALYSES (C2 + C3 + C4)", "TITLE")
+        print_status("PHASE 5: SECONDARY ROBUSTNESS ANALYSES (C2 + C3 + C4)", "TITLE")
         for step_module, func_name, description, phase in SECONDARY_STEPS:
             success, elapsed, _ = _run_step(
                 step_module, func_name, description, phase, sightline, quick, n_sims, n_free
@@ -295,8 +389,18 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
                 failed.append(step_module)
                 print_status(f"Secondary analysis {step_module} failed, continuing...", "WARNING")
 
-    # ─── Phase 4: Finalization ─────────────────────────────────────────────
-    print_status("PHASE 4: MANUSCRIPT FINALIZATION", "TITLE")
+    if not run_global:
+        print_status(
+            "PER-SIGHTLINE PASS COMPLETE — finalization, summary, and manifest "
+            "deferred to the shared global pass",
+            "TITLE",
+        )
+        if failed:
+            sys.exit(1)
+        return
+
+    # ─── Phase 6: Finalization ─────────────────────────────────────────────
+    print_status("PHASE 6: MANUSCRIPT FINALIZATION", "TITLE")
     for step_module, func_name, description, phase in FINALIZE_STEPS:
         success, elapsed, _ = _run_step(
             step_module, func_name, description, phase, sightline, quick, n_sims, n_free
@@ -308,13 +412,13 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
             failed.append(step_module)
             print_status(f"Finalization {step_module} failed, continuing to checksums...", "WARNING")
 
-    # ─── Checksum Manifest ─────────────────────────────────────────────────
-    print_status("GENERATING SHA-256 CHECKSUM MANIFEST", "TITLE")
-    _generate_checksum_manifest()
-
-    # ─── Pipeline Summary ──────────────────────────────────────────────────
+    # ─── Pipeline Summary (written BEFORE manifest so its final bytes are locked)
     print_status("GENERATING PIPELINE SUMMARY", "TITLE")
     _generate_pipeline_summary(sightline, completed, failed, skipped, step_timings, quick)
+
+    # ─── Checksum Manifest (after summary, so summary is included in the lock)
+    print_status("GENERATING SHA-256 CHECKSUM MANIFEST", "TITLE")
+    _generate_checksum_manifest()
 
     # ─── Final Report ──────────────────────────────────────────────────────
     total = len(completed) + len(failed) + len(skipped)
@@ -353,28 +457,52 @@ def run_pipeline(sightline=None, quick=False, skip_secondary=False, skip_disform
         sys.exit(1)
 
 
+def _is_valid_sightline_config(name):
+    """Return True if a configs/sightlines/*.json file is a real sightline config.
+
+    Excludes noise-model files (``*_noise_model.json``) and duplicate test
+    configs (``J1332_test_bturb*``) that share the same output prefix.
+    """
+    if name.endswith("_noise_model.json"):
+        return False
+    if "test_bturb" in name:
+        return False
+    return True
+
+
 def run_all_sightlines(quick=False, skip_secondary=False, skip_disformal=False):
-    """Run the pipeline for all sightlines that have ingested data."""
-    available = list_sightlines()
+    """Run the pipeline for all sightlines that have ingested data.
+
+    Two-pass structure: sightline-dependent steps run once per sightline
+    (run_global=False), then all sightline-independent core/disformal/global
+    steps, finalization, the pipeline summary, and the checksum manifest run
+    exactly once (run_sightline=False) so the manifest locks the union of all
+    sightline outputs rather than only the last sightline's.
+    """
+    all_files = list_sightlines()
+    # Filter to valid sightline configs only
+    available = sorted([f for f in all_files if _is_valid_sightline_config(f)])
     if not available:
-        print_status("No sightline configs found.", "ERROR")
+        print_status("No valid sightline configs found.", "ERROR")
         sys.exit(1)
 
-    print_status(f"Available sightlines: {available}", "TITLE")
+    print_status(f"Valid sightlines: {available}", "TITLE")
 
     all_ok = True
+    # ─── Pass 1: sightline-dependent steps for each ingested sightline ──────
     for sl in available:
         try:
             cfg = load_sightline_config(sl)
             if cfg["_data_available"]:
                 print_status(f"\n{'='*60}", "TITLE")
-                print_status(f"Running pipeline for: {sl}", "TITLE")
+                print_status(f"Sightline-dependent pass for: {sl}", "TITLE")
                 print_status(f"{'='*60}", "TITLE")
                 run_pipeline(
                     sightline=sl,
                     quick=quick,
                     skip_secondary=skip_secondary,
                     skip_disformal=skip_disformal,
+                    run_global=False,
                 )
             else:
                 print_status(f"Skipping '{sl}' — data not yet ingested", "PROCESS")
@@ -384,6 +512,19 @@ def run_all_sightlines(quick=False, skip_secondary=False, skip_disformal=False):
 
     if not all_ok:
         sys.exit(1)
+
+    # ─── Pass 2: shared sightline-independent + global + finalize + manifest ─
+    print_status(f"\n{'='*60}", "TITLE")
+    print_status("SHARED GLOBAL PASS — all sightline-independent steps, "
+                 "finalization, summary, and checksum manifest", "TITLE")
+    print_status(f"{'='*60}", "TITLE")
+    run_pipeline(
+        sightline=None,
+        quick=quick,
+        skip_secondary=skip_secondary,
+        skip_disformal=skip_disformal,
+        run_sightline=False,
+    )
 
 
 if __name__ == "__main__":

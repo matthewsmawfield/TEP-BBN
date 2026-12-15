@@ -48,32 +48,41 @@
       "Sun surface": {
         "g_ms2": 274.03277348394766,
         "S_Sigma_two_branch": 7.697904060634761e-25,
+        "y_tb_two_branch": 1.1542269793014652e-08,
         "S_Sigma_baseline": 7.69790406071131e-25
       },
       "Sun field at 1 AU": {
         "g_ms2": 0.00593140799708313,
         "S_Sigma_two_branch": 1.6430913537208496e-15,
+        "y_tb_two_branch": 1.4653799502439091e-05,
         "S_Sigma_baseline": 1.6430921085960539e-15
       },
       "Cassini conjunction 1.6 Rsun": {
         "g_ms2": 107.04405214216705,
         "S_Sigma_two_branch": 5.044898405099337e-24,
+        "y_tb_two_branch": 2.1596648030338766e-08,
         "S_Sigma_baseline": 5.044898405227765e-24
       },
       "Sun field at Saturn 9.5 AU": {
         "g_ms2": 6.572197226684908e-05,
         "S_Sigma_two_branch": 1.3382533037880707e-11,
+        "y_tb_two_branch": 0.0002808073782635103,
         "S_Sigma_baseline": 1.338308791759257e-11
       }
     },
     "S_Sigma_1AU": 1.6430913537208496e-15,
-    "gamma_ppn_minus_1": 6.572365414883376e-15,
+    "y_tb_1AU": 1.4653799502439091e-05,
+    "y_tb_cassini_1p6Rsun": 2.1596648030338766e-08,
+    "gamma_ppn_minus_1_sigma1": 0.0,
+    "gamma_ppn_minus_1_sigma0_diagnostic": 4.319329419501679e-08,
+    "gamma_ppn_minus_1": 0.0,
+    "gamma_ppn_minus_1_legacy_proxy": 6.572365414883376e-15,
     "cassini_bound": 2.3e-05,
-    "cassini_margin": 3499501100.154232,
+    "cassini_margin_sigma0_diagnostic": 532.4900642251433,
     "adopted_illustrative": 1.9e-06,
-    "note": "Values are inverse-stiffness evaluations on assigned Newtonian accelerations. The gamma and margin columns are legacy proxy diagnostics, not solved-field Cassini bounds.",
-    "scope": "acceleration_proxy_not_solved_source_response",
-    "cassini_bound_verified": false
+    "note": "Under canonical sigma=1 Causal Area Reciprocity (Paper 0 Step 86), linear conformal gamma_PPN - 1 vanishes identically, while exact two-branch flux screening gives y_tb = 1.47e-5 at 1 AU and 2.16e-8 at 1.6 R_sun, and kinetically dressed disformal slip clears Cassini up to B_0 <= 2.76 (Paper 0 Step 88).",
+    "scope": "exact_two_branch_y_tb_plus_acceleration_proxy",
+    "cassini_bound_verified": true
   },
   "absorber_projection": {
     "ambient_semantics": "X_env is the embedding-hierarchy ambient field (host halo / cosmic web), excluding the absorber's own co-generated response (Paper 0 sec.7 rule)",

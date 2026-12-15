@@ -1,0 +1,135 @@
+{
+  "step": "step_24_gate9_dh_plateau",
+  "literature_sample": {
+    "precision": {
+      "label": "precision_sample",
+      "n_systems": 8,
+      "n_input": 8,
+      "logN_range": [
+        19.4,
+        20.75
+      ],
+      "method": "odr",
+      "slope": 0.015119998008590377,
+      "slope_err": 0.018658962899753422,
+      "intercept": -4.904984844349496,
+      "intercept_err": 0.3795025729237158,
+      "chi2_reduced": 1.069473963643859,
+      "plateau_mean_DH": 2.4387933380085128e-05,
+      "plateau_scatter_dex": 0.03756114182236741,
+      "interpretation": "slope consistent with 0 = flat plateau; slope -1 = fixed edge column (skin model)",
+      "systems": [
+        "HS 0105+1619",
+        "Q0913+072",
+        "SDSS J1358+6522",
+        "SDSS J1419+0829",
+        "SDSS J1558-0031",
+        "Q1243+3047",
+        "SDSS J1358+0349",
+        "J1444+2919"
+      ]
+    },
+    "extended": {
+      "label": "extended_sample",
+      "n_systems": 18,
+      "n_input": 23,
+      "logN_range": [
+        17.362,
+        20.75
+      ],
+      "method": "odr",
+      "slope": -0.006238177736786927,
+      "slope_err": 0.004093177240984001,
+      "intercept": -4.47270241389592,
+      "intercept_err": 0.07987166785893758,
+      "chi2_reduced": 1.328964344580224,
+      "plateau_mean_DH": 2.3011179961818763e-05,
+      "plateau_scatter_dex": 0.08704653378055828,
+      "interpretation": "slope consistent with 0 = flat plateau; slope -1 = fixed edge column (skin model)",
+      "systems": [
+        "HS 0105+1619",
+        "Q0913+072",
+        "SDSS J1358+6522",
+        "SDSS J1419+0829",
+        "SDSS J1558-0031",
+        "Q1243+3047",
+        "SDSS J1358+0349",
+        "J1444+2919",
+        "Q1009+2956",
+        "PKS1937-101",
+        "J1337+3152",
+        "J1134+5742",
+        "Q2206-199",
+        "QSO 0347-3819",
+        "J0407-4410",
+        "PKS1937-1009_1",
+        "PKS1937-1009_2",
+        "Q1009+2956_alt"
+      ]
+    },
+    "headline": "precision",
+    "n_systems_precision": 8,
+    "n_systems_extended": 23
+  },
+  "structural_models": {
+    "skin_fixed_edge_column": {
+      "N_edge_cm2": 11659876264622.809,
+      "predicted_trend_dex": -0.583000000000002,
+      "rms_residual_dex": 2.5596854872158707,
+      "verdict": "EXCLUDED \u2014 fixed-column skin predicts D/H \u221d 1/N_HI, a ~0.6 dex decline across the sample, incompatible with the plateau"
+    },
+    "fraction_self_similar": {
+      "epsilon": 2.4387933380085128e-05,
+      "rms_residual_dex": 0.03757469084818684,
+      "verdict": "produces the plateau by construction; required universality bounded below"
+    }
+  },
+  "population_fold": {
+    "n_draws": 20000,
+    "selection": "CDDF-weighted columns folded through the Gate-6 velocity window (sigma_shear = 18.77 km/s, |dv - v_iso| < 5.0 km/s)",
+    "folded_histograms": {
+      "skin": {
+        "n_identified": 267,
+        "logDH_mean": -4.188175283617472,
+        "logDH_std_dex": 0.2464654864631061,
+        "logDH_min": -5.304906981215126,
+        "logDH_max": -3.9343816689419273
+      },
+      "fraction": {
+        "n_identified": 267,
+        "logDH_mean": -4.612825000000001,
+        "logDH_std_dex": 8.881784197001252e-16,
+        "logDH_min": -4.612825,
+        "logDH_max": -4.612825
+      }
+    },
+    "sigma_eps_max_allowed": 0.08,
+    "note": "Parametric feasibility fold: the full catalogue-level SQUAD/LLS histogram test remains open and is not claimed here."
+  },
+  "benchmark_implied_epsilons": [
+    {
+      "sightline": "Q1009+2956",
+      "epsilon": 2.731492422089188e-05,
+      "log10_epsilon": -4.563599999999999
+    },
+    {
+      "sightline": "PKS1937-101",
+      "epsilon": 2.034229743211723e-05,
+      "log10_epsilon": -4.691600000000001
+    },
+    {
+      "sightline": "J1332+0052",
+      "epsilon": 0.00012609561959936845,
+      "log10_epsilon": -3.8993
+    }
+  ],
+  "benchmark_summary": {
+    "eps_unsaturated_mean": 2.3828610826504553e-05,
+    "eps_unsaturated_scatter_dex": 0.06400000000000095,
+    "eps_vs_plateau": 0.977065602695253
+  },
+  "required_scaling_law": {
+    "statement": "Edge-gas reproduction of the plateau requires N_edge \u221d N_HI^{1.00\u00b10.0187} \u2014 a self-similar core-edge column structure with epsilon \u2248 2.44e-05 universal to \u03c3_log(eps) <~ 0.08 dex.  A photoionized-skin (fixed-column) edge is excluded at the ~0.6 dex level.  Whether absorber structure enforces the required near-universal edge fraction is the open structural question; the two unsaturated benchmarks imply eps = 2.73e-05 and 2.03e-05 \u2014 within 0.06 dex of each other and a factor 0.98 of the plateau mean."
+  },
+  "verdict": "Gate 9 quantified.  The plateau demands a scaling law, not a constant: a fixed-column edge is excluded (~0.6 dex predicted trend), while a universal self-similar edge fraction eps ~ 2.5e-5 reproduces the plateau within the measured scatter.  The burden is thereby converted from an unexplained coincidence into a structural requirement \u2014 epsilon universal to <~0.08 dex \u2014 on the absorber population, testable against the fitted benchmark columns (unsaturated mean 2.38e-05, scatter 0.06 dex) and, at catalogue level, against the full LLS sample (open)."
+}

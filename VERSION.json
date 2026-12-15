@@ -1,9 +1,9 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "codename": "Dubai",
   "description": "Paper 29: Temporal Equivalence Principle: Dynamical Proper Time and the Illusion of Primordial Deuterium",
-  "date": "2026-10-17",
-  "previous_version": "0.5",
+  "date": "2026-12-15",
+  "previous_version": "0.6",
   "paper": "29",
   "doi": "10.5281/zenodo.21841147"
 }

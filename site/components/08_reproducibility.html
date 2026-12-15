@@ -14,8 +14,8 @@
         GitHub Repository: <a href="https://github.com/matthewsmawfield/TEP-BBN">github.com/matthewsmawfield/TEP-BBN</a>
     </p>
     <p>
-        The repository contains a deterministic, version-controlled cosmological analysis pipeline utilizing 27 analysis steps across 4 phases: core gates (1–8), Gate 8 calibration (step_08b, true-D injection Monte Carlo), Gate 8 wavelength- and parent-centroid-systematics sensitivity (step_08c, step_08d), disformal transport, the steady-state and ionization-equilibrium ledgers (step_11, step_12), the deuterium production and extended-channel ledgers (step_13, step_15), the species-resolved opacity three-point test (step_14), the boundary-transport consistency audit (step_16), the literature-input inversion and channel-budget audit (step_17), the boundary self-consistency solve (step_18), the eternal-surface reconciliation and self-shielded ambient-bath front mode spectrum (step_19, step_20), the canonical screening-projection audit (step_21), secondary robustness analyses, and manuscript finalization.
-        All steps are orchestrated by <code>scripts/run_pipeline.py</code> with comprehensive per-step logging, SHA-256 checksum manifest generation, and a pipeline summary ledger.
+        The repository contains a deterministic, version-controlled cosmological analysis pipeline utilizing 44 orchestrated steps across 6 phases: core gates (1–8 plus Gate 8B true-D injection calibration), the disformal-transport sector (Gate 4B mechanistic/transport family, Gate 8C wavelength systematics, Gate 9/9B, and the Gate 10 covariant solvers), the core ledgers and audits (Gates 11–24 including Gate 11B pure QED multi-frequency Planckian thermalization: steady-state and ionization-equilibrium budgets, deuterium production and extended-channel ledgers, the species-resolved opacity three-point test, boundary transport and self-consistency, the eternal-surface reconciliation, the ambient-bath front mode spectrum, the canonical screening-projection audit, the light-element co-production ledger, the VMO mass-band audit, and the D/H plateau structure test), the global downstream stages (Gate 8 multi-pronged evidence, Gate 8D parent-centroid systematics, the population prediction, and the orphan-feature search), secondary robustness analyses, and manuscript finalization.
+        All steps are orchestrated by <code>scripts/run_pipeline.py</code> with comprehensive per-step logging, SHA-256 checksum manifest generation, and a pipeline summary ledger. Sightline-dependent steps (02, 03, 08B, secondary) run per ingested sightline under <code>--all-sightlines</code>, followed by a single shared global pass so the checksum manifest locks the union of all sightline outputs.
     </p>
     <p>
         All raw spectroscopic data (Keck/HIRES, VLT/UVES + Keck/HIRES, and VLT/ESPRESSO), structural likelihood matrices, and the temporal-field equation solvers are released in the Zenodo repository (<a href="https://doi.org/10.5281/zenodo.21841147" target="_blank">DOI: 10.5281/zenodo.21841147</a>) under CC-BY 4.0. The full codebase and execution environments are identical to the published version.
@@ -32,10 +32,10 @@ TEP-BBN/
 │   ├── literature_components/     # Published VPFIT model files and component tables
 │   └── processed/                 # Pipeline-ready union manifests
 ├── scripts/
-│   ├── steps/                     # pipeline steps (01-17 + lettered substeps, secondary, finalize)
+│   ├── steps/                     # pipeline steps (01-24 + lettered substeps, secondary, finalize)
 │   ├── lib/                       # Physical RT engine, Voigt fitters, model parsers
 │   ├── utils/                     # Logging, isotopic shift, shear model utilities
-│   └── run_pipeline.py            # Master orchestration script (4-phase pipeline)
+│   └── run_pipeline.py            # Master orchestration script (6-phase pipeline)
 ├── configs/
 │   ├── sightlines/                # Per-sightline JSON configs (bounds, MC settings, noise models)
 │   └── TEP_BBN_FOUNDATION_FREEZE.json  # Frozen TEP prior parameters
@@ -61,88 +61,88 @@ TEP-BBN/
         </thead>
         <tbody>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">Q1009+2956 Spectra</td>
-                <td style="padding: 0.5em;">Keck/HIRES (Zavarygin et al. 2018 <sup><a href="#ref44">[44]</a></sup>)</td>
-                <td style="padding: 0.5em;">Zavarygin et al. 2018 GitHub</td>
-                <td style="padding: 0.5em;">4 coadds (S/N $\approx 47$–$78$ near Ly$\alpha$)</td>
-                <td style="padding: 0.5em;"><code>data/raw/reduced_products/Q1009+2956_z2.504_HIRES/</code></td>
-            </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">PKS 1937$-$101 Spectra</td>
-                <td style="padding: 0.5em;">VLT/ESPRESSO (Cooke et al. 2024)</td>
-                <td style="padding: 0.5em;">ESO Archive</td>
-                <td style="padding: 0.5em;">3 exposures</td>
-                <td style="padding: 0.5em;"><code>data/raw/spectra/PKS1937-101_z3.572_ESPRESSO/</code></td>
+                <td style="padding: 0.4em;">Q1009+2956 Spectra</td>
+                <td style="padding: 0.4em;">Keck/HIRES (Zavarygin et al. 2018 <sup>[44]</sup>)</td>
+                <td style="padding: 0.4em;">Zavarygin et al. 2018 GitHub</td>
+                <td style="padding: 0.4em;">4 coadds (S/N $\approx 47$–$78$ near Ly$\alpha$)</td>
+                <td style="padding: 0.4em;"><code>data/raw/reduced_products/Q1009+2956_z2.504_HIRES/</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">J1332$+$0052 Spectra</td>
-                <td style="padding: 0.5em;">VLT/UVES + Keck/HIRES (Kislitsyn et al. 2024)</td>
-                <td style="padding: 0.5em;">ESO Archive</td>
-                <td style="padding: 0.5em;">24 exposures</td>
-                <td style="padding: 0.5em;"><code>data/raw/spectra/J1332+0052_z3.420_UVES/</code></td>
-            </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">SQUAD DR1 Spectra</td>
-                <td style="padding: 0.5em;">UVES/SQUAD (Murphy et al. 2018 <sup><a href="#ref43">[43]</a></sup>)</td>
-                <td style="padding: 0.5em;">ESO Phase 3 Archive</td>
-                <td style="padding: 0.5em;">3 sightlines (Q1009, Q0913, J212912)</td>
-                <td style="padding: 0.5em;"><code>data/raw/spectra/SQUAD/</code></td>
+                <td style="padding: 0.4em;">PKS 1937$-$101 Spectra</td>
+                <td style="padding: 0.4em;">VLT/ESPRESSO (Cooke et al. 2024)</td>
+                <td style="padding: 0.4em;">ESO Archive</td>
+                <td style="padding: 0.4em;">3 exposures</td>
+                <td style="padding: 0.4em;"><code>data/raw/spectra/PKS1937-101_z3.572_ESPRESSO/</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">KODIAQ DR2 Spectra</td>
-                <td style="padding: 0.5em;">Keck/HIRES (O'Meara et al. 2017)</td>
-                <td style="padding: 0.5em;">Keck KOA</td>
-                <td style="padding: 0.5em;">7 LLS-class sightlines</td>
-                <td style="padding: 0.5em;"><code>data/raw/spectra/KODIAQ/</code></td>
-            </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">KODIAQ Z LLS Catalog</td>
-                <td style="padding: 0.5em;">Lehner et al. 2016</td>
-                <td style="padding: 0.5em;">Literature</td>
-                <td style="padding: 0.5em;">26 pLLSs/LLSs at $2.3 &lt; z &lt; 3.3$</td>
-                <td style="padding: 0.5em;"><code>data/kodiaq_z_lls_catalog.json</code></td>
+                <td style="padding: 0.4em;">J1332$+$0052 Spectra</td>
+                <td style="padding: 0.4em;">VLT/UVES + Keck/HIRES (Kislitsyn et al. 2024)</td>
+                <td style="padding: 0.4em;">ESO Archive</td>
+                <td style="padding: 0.4em;">24 exposures</td>
+                <td style="padding: 0.4em;"><code>data/raw/spectra/J1332+0052_z3.420_UVES/</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">Atomic Data</td>
-                <td style="padding: 0.5em;">NIST ASD <sup><a href="#ref49">[49]</a></sup></td>
-                <td style="padding: 0.5em;">Static Registry</td>
-                <td style="padding: 0.5em;">H I, D I, metals</td>
-                <td style="padding: 0.5em;"><code>data/raw/atomic/</code></td>
+                <td style="padding: 0.4em;">SQUAD DR1 Spectra</td>
+                <td style="padding: 0.4em;">UVES/SQUAD (Murphy et al. 2018 <sup>[43]</sup>)</td>
+                <td style="padding: 0.4em;">ESO Phase 3 Archive</td>
+                <td style="padding: 0.4em;">3 sightlines (Q1009, Q0913, J212912)</td>
+                <td style="padding: 0.4em;"><code>data/raw/spectra/SQUAD/</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">Q1009+2956 Model</td>
-                <td style="padding: 0.5em;">Zavarygin et al. <sup><a href="#ref44">[44]</a></sup> / VPFIT <sup><a href="#ref50">[50]</a></sup></td>
-                <td style="padding: 0.5em;">Static File</td>
-                <td style="padding: 0.5em;">43 H I + 3 D I components</td>
-                <td style="padding: 0.5em;"><code>data/literature_components/model_6a.26</code></td>
-            </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">PKS 1937$-$101 Model</td>
-                <td style="padding: 0.5em;">Cooke et al. 2024 / VPFIT <sup><a href="#ref50">[50]</a></sup></td>
-                <td style="padding: 0.5em;">Static File</td>
-                <td style="padding: 0.5em;">184 H I + 3 D I components</td>
-                <td style="padding: 0.5em;"><code>data/literature_components/PKS1937-101_z3.572_vpfit_model.26</code></td>
+                <td style="padding: 0.4em;">KODIAQ DR2 Spectra</td>
+                <td style="padding: 0.4em;">Keck/HIRES (O'Meara et al. 2017)</td>
+                <td style="padding: 0.4em;">Keck KOA</td>
+                <td style="padding: 0.4em;">7 LLS-class sightlines</td>
+                <td style="padding: 0.4em;"><code>data/raw/spectra/KODIAQ/</code></td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.5em;">J1332$+$0052 Model</td>
-                <td style="padding: 0.5em;">Kislitsyn et al. 2024 / VPFIT <sup><a href="#ref50">[50]</a></sup></td>
-                <td style="padding: 0.5em;">Static File</td>
-                <td style="padding: 0.5em;">11 H I + 4 D I components</td>
-                <td style="padding: 0.5em;"><code>data/literature_components/J1332+0052_z3.420_vpfit_model.26</code></td>
+                <td style="padding: 0.4em;">KODIAQ Z LLS Catalog</td>
+                <td style="padding: 0.4em;">Lehner et al. 2016</td>
+                <td style="padding: 0.4em;">Literature</td>
+                <td style="padding: 0.4em;">26 pLLSs/LLSs at $2.3 < z < 3.3$</td>
+                <td style="padding: 0.4em;"><code>data/kodiaq_z_lls_catalog.json</code></td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.5em;">Prior Bounds</td>
-                <td style="padding: 0.5em;">Derived</td>
-                <td style="padding: 0.5em;">Static File</td>
-                <td style="padding: 0.5em;">All variables</td>
-                <td style="padding: 0.5em;"><code>configs/sightlines/*.json</code></td>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">Atomic Data</td>
+                <td style="padding: 0.4em;">NIST ASD <sup>[49]</sup></td>
+                <td style="padding: 0.4em;">Static Registry</td>
+                <td style="padding: 0.4em;">H I, D I, metals</td>
+                <td style="padding: 0.4em;"><code>data/raw/atomic/</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">Q1009+2956 Model</td>
+                <td style="padding: 0.4em;">Zavarygin et al. <sup>[44]</sup> / VPFIT <sup>[50]</sup></td>
+                <td style="padding: 0.4em;">Static File</td>
+                <td style="padding: 0.4em;">43 H I + 3 D I components</td>
+                <td style="padding: 0.4em;"><code>data/literature_components/model_6a.26</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">PKS 1937$-$101 Model</td>
+                <td style="padding: 0.4em;">Cooke et al. 2024 / VPFIT <sup>[50]</sup></td>
+                <td style="padding: 0.4em;">Static File</td>
+                <td style="padding: 0.4em;">184 H I + 3 D I components</td>
+                <td style="padding: 0.4em;"><code>data/literature_components/PKS1937-101_z3.572_vpfit_model.26</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">J1332$+$0052 Model</td>
+                <td style="padding: 0.4em;">Kislitsyn et al. 2024 / VPFIT <sup>[50]</sup></td>
+                <td style="padding: 0.4em;">Static File</td>
+                <td style="padding: 0.4em;">11 H I + 4 D I components</td>
+                <td style="padding: 0.4em;"><code>data/literature_components/J1332+0052_z3.420_vpfit_model.26</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">Prior Bounds</td>
+                <td style="padding: 0.4em;">Derived</td>
+                <td style="padding: 0.4em;">Static File</td>
+                <td style="padding: 0.4em;">All variables</td>
+                <td style="padding: 0.4em;"><code>configs/sightlines/*.json</code></td>
             </tr>
         </tbody>
     </table>
 
     <h3>Pipeline Architecture</h3>
     <p>
-        The analysis pipeline comprises 4 phases and 24 steps spanning spectroscopic ingestion to thermodynamic evaluation, helium synthesis, opacity boundary analysis, Gate 8 true-D injection calibration, wavelength- and parent-centroid-systematics sensitivity, disformal transport calibration, the steady-state timescale/thermalization ledger (Gate 11), the VMO ionization-equilibrium budget (Gate 12), the deuterium production ledger (Gate 13), the species-resolved opacity three-point test (Step 14), the extended deuterium channels ledger (Step 15), the boundary-transport consistency audit (Step 16), the literature-input inversion and channel-budget audit (Step 17), the boundary self-consistency solve (Step 18), secondary robustness checks, and manuscript number finalization.
+        The analysis pipeline comprises 6 phases and 44 orchestrated steps spanning spectroscopic ingestion to thermodynamic evaluation, helium synthesis, opacity boundary analysis, Gate 8 true-D injection calibration and multi-pronged evidence assembly, wavelength- and parent-centroid-systematics sensitivity, the Gate 4B mechanistic/transport family and covariant disformal solvers, the steady-state timescale/thermalization ledger and pure QED multi-frequency Planckian thermalization closure (Gates 11 and 11B), the VMO ionization-equilibrium budget (Gate 12), the deuterium production ledger (Gate 13), the species-resolved opacity three-point test (Step 14), the extended deuterium channels ledger (Step 15), the boundary-transport consistency audit (Step 16), the literature-input inversion and channel-budget audit (Step 17), the boundary self-consistency solve (Step 18), the eternal-surface reconciliation (Step 19), the ambient-bath front spectrum (Step 20), the canonical projection audit (Step 21), the co-production, mass-band, and plateau ledgers (Gates 22–24 and 9), the population prediction and orphan search, secondary robustness checks, and manuscript number finalization.
         Each step is a standalone Python script in <code>scripts/steps/</code> that produces serialized JSON outputs and
         detailed logs with SHA-256 checksum verification.
     </p>
@@ -162,7 +162,7 @@ TEP-BBN/
                 <th scope="col" style="text-align: left; padding: 0.5em;">Est. Runtime</th>
             </tr>
         </thead>
-        <tbody>
+                <tbody>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">01</td>
@@ -170,25 +170,25 @@ TEP-BBN/
                 <td style="padding: 0.4em;">Physical atomic-data embedding (H vs D isotope identifiability)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">02</td>
                 <td style="padding: 0.4em;"><code>step_02_q1009.py</code></td>
-                <td style="padding: 0.4em;">Nested-hypothesis fit (multi-start; nesting invariants verified)</td>
+                <td style="padding: 0.4em;">Nested-hypothesis fit (multi-start; nesting invariants verified) — per sightline</td>
                 <td style="padding: 0.4em;">~4 min</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">03</td>
                 <td style="padding: 0.4em;"><code>step_03_significance.py</code></td>
-                <td style="padding: 0.4em;">1000-realization Monte Carlo significance calibration (parent reassignment inside each realization)</td>
+                <td style="padding: 0.4em;">1000-realization Monte Carlo significance calibration (parent reassignment inside each realization) — per sightline</td>
                 <td style="padding: 0.4em;">~25 min</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">04</td>
                 <td style="padding: 0.4em;"><code>step_04_prior.py</code></td>
-                <td style="padding: 0.4em;">TEP absorber field sign closure ($\Delta v_T &lt; 0$)</td>
+                <td style="padding: 0.4em;">TEP absorber field sign closure ($\Delta v_T < 0$)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
@@ -198,7 +198,7 @@ TEP-BBN/
                 <td style="padding: 0.4em;">TEP absorber amplitude test (conformal/static branch sign theorem)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">05</td>
                 <td style="padding: 0.4em;"><code>step_05_thermodynamics.py</code></td>
@@ -212,7 +212,7 @@ TEP-BBN/
                 <td style="padding: 0.4em;">Primordial helium synthesis via baryonic cycling</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">07</td>
                 <td style="padding: 0.4em;"><code>step_07_global_opacity.py</code></td>
@@ -226,25 +226,53 @@ TEP-BBN/
                 <td style="padding: 0.4em;">Light-element network (3He, 4He, 7Li) and convergence constraints</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">1</td>
                 <td style="padding: 0.4em;">08B</td>
                 <td style="padding: 0.4em;"><code>step_08b_calibration.py</code></td>
-                <td style="padding: 0.4em;">Gate 8 true-D injection Monte Carlo calibration ($N=1000$ per sightline)</td>
+                <td style="padding: 0.4em;">Gate 8 true-D injection Monte Carlo calibration ($N=1000$ per sightline) — per sightline</td>
                 <td style="padding: 0.4em;">~45 min</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">1</td>
-                <td style="padding: 0.4em;">08C</td>
-                <td style="padding: 0.4em;"><code>step_08c_wavelength_systematics.py</code></td>
-                <td style="padding: 0.4em;">Gate 8 wavelength-systematics sensitivity (literature-calibrated $\sigma_{\rm sys}$ per sightline, $N=100\,000$ MC)</td>
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04C</td>
+                <td style="padding: 0.4em;"><code>step_04c_amplitude_mechanism.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-II amplitude mechanism</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">1</td>
-                <td style="padding: 0.4em;">08D</td>
-                <td style="padding: 0.4em;"><code>step_08d_parent_centroid_systematics.py</code></td>
-                <td style="padding: 0.4em;">Gate 8 parent-centroid blend-bias sensitivity (parent velocity perturbed inside the MC loop, blend-alone and joint sign-matched bounds, $N=100\,000$ MC)</td>
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04D</td>
+                <td style="padding: 0.4em;"><code>step_04d_edge_transition_calc.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-III edge-transition calculation</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04E-a</td>
+                <td style="padding: 0.4em;"><code>step_04e_cavity_loop_profile.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-0 cavity-loop screening profile</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04E-b</td>
+                <td style="padding: 0.4em;"><code>step_04e_differential_transport.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-0 differential transport</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04F</td>
+                <td style="padding: 0.4em;"><code>step_04f_ct_transport_closure.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-0-II CT transport closure</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">04G</td>
+                <td style="padding: 0.4em;"><code>step_04g_honest_transport.py</code></td>
+                <td style="padding: 0.4em;">Gate 4B-0-III honest transport (manuscript-cited absorber observables)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
@@ -270,6 +298,13 @@ TEP-BBN/
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">08C</td>
+                <td style="padding: 0.4em;"><code>step_08c_wavelength_systematics.py</code></td>
+                <td style="padding: 0.4em;">Gate 8 wavelength-systematics sensitivity (literature-calibrated $\sigma_{\rm sys}$ per sightline, $N=100\,000$ MC)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
                 <td style="padding: 0.4em;">10</td>
                 <td style="padding: 0.4em;"><code>step_10_covariant_transport.py</code></td>
                 <td style="padding: 0.4em;">Full covariant transport solver ($\omega = -u^\mu k_\mu$) and ambient-lapse self-consistency</td>
@@ -277,93 +312,163 @@ TEP-BBN/
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
                 <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">10B</td>
+                <td style="padding: 0.4em;"><code>step_10b_disformal_gate_test.py</code></td>
+                <td style="padding: 0.4em;">Environment-activated disformal gate test</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">10C</td>
+                <td style="padding: 0.4em;"><code>step_10c_ambient_lapse_margin.py</code></td>
+                <td style="padding: 0.4em;">Ambient-lapse margin bound</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">11</td>
                 <td style="padding: 0.4em;"><code>step_11_steady_state_budget.py</code></td>
                 <td style="padding: 0.4em;">Gate 11 steady-state timescale and thermalization-depth budget</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
+                <td style="padding: 0.4em;">11B</td>
+                <td style="padding: 0.4em;"><code>step_11b_qed_planck_thermalization.py</code></td>
+                <td style="padding: 0.4em;">Gate 11B pure QED bremsstrahlung + double-Compton + Kompaneets multi-frequency (0.1–1000 GHz) Planckian thermalization</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">12</td>
                 <td style="padding: 0.4em;"><code>step_12_vmo_ionization_budget.py</code></td>
                 <td style="padding: 0.4em;">Gate 12 VMO-branch ionization-equilibrium budget over the ($\xi$, $f_{\rm esc}$) plane</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">13</td>
                 <td style="padding: 0.4em;"><code>step_13_deuterium_production_ledger.py</code></td>
                 <td style="padding: 0.4em;">Gate 13 deuterium supply-versus-demand ledger ($f\,\varepsilon_D = 2.04\times10^{-5}$)</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">14</td>
                 <td style="padding: 0.4em;"><code>step_14_opacity_three_point.py</code></td>
                 <td style="padding: 0.4em;">Species-resolved opacity three-point test; admissible profile and KODIAQ LLS pilot inversion</td>
                 <td style="padding: 0.4em;">~2 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">15</td>
                 <td style="padding: 0.4em;"><code>step_15_deuterium_extended_channels.py</code></td>
                 <td style="padding: 0.4em;">Extended deuterium channels: VMO ejecta, collapse neutrino process, protected reservoirs</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">16</td>
                 <td style="padding: 0.4em;"><code>step_16_boundary_transport.py</code></td>
                 <td style="padding: 0.4em;">Boundary-transport consistency audit on the Step-14 profile: visibility function, geometric diffusion analogue, conditional Saha ionization, recombination/emissivity ledger, $\Gamma$-equilibrium requirements</td>
                 <td style="padding: 0.4em;">~5 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.4em;">2</td>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">17</td>
                 <td style="padding: 0.4em;"><code>step_17_inversion_and_channel_budgets.py</code></td>
                 <td style="padding: 0.4em;">Literature-input absorber audit and deuterium channel budgets: net-yield ejecta closure, neutrino capture-radius thresholds, reservoir mixing bookkeeping</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">18</td>
                 <td style="padding: 0.4em;"><code>step_18_boundary_selfconsistency.py</code></td>
                 <td style="padding: 0.4em;">Boundary self-consistency solve: coupled ionization front (self-shielded $\Gamma$ transition), Compton-equilibrium front temperature, absorptive-edge visibility kernel, homologous-collapse neutrino transit exposure, reservoir longevity timescale</td>
                 <td style="padding: 0.4em;">~5 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.4em;">2</td>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">19</td>
                 <td style="padding: 0.4em;"><code>step_19_eternal_surface_reconciliation.py</code></td>
                 <td style="padding: 0.4em;">Eternal-vs-mapped-FLRW surface reconciliation: path-measure Jacobian, explicit diffusion-integral damping scale, TEP-TH kernel comparison</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">2</td>
+                <td style="padding: 0.4em;">3</td>
                 <td style="padding: 0.4em;">20</td>
                 <td style="padding: 0.4em;"><code>step_20_ambient_bath_front.py</code></td>
-                <td style="padding: 0.4em;">Ambient-bath ionization front &amp; closure: Planck LyC Wien-tail supply, self-shielded LyC radiative transfer, absorber-statistics density inversion ($\Delta_{\rm front}=668.9\,n_{b,0}$ for $z_{\tau=1}=1080.0$), and boundary perturbation mode spectrum ($\ell_D=1521$; action-derived two-branch ambient clock-slope mode with exact <code>hi_class</code> Boltzmann closure and three-branch ablation)</td>
+                <td style="padding: 0.4em;">Ambient-bath ionization front & closure: Planck LyC Wien-tail supply, self-shielded LyC radiative transfer, absorber-statistics density inversion, boundary perturbation mode spectrum</td>
                 <td style="padding: 0.4em;">~1 min</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.4em;">2</td>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
+                <td style="padding: 0.4em;">21</td>
+                <td style="padding: 0.4em;"><code>step_21_canonical_projection.py</code></td>
+                <td style="padding: 0.4em;">Canonical screening-projection audit (Paper 0 sec. 7 operator)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
+                <td style="padding: 0.4em;">22</td>
+                <td style="padding: 0.4em;"><code>step_22_spallation_coproduction.py</code></td>
+                <td style="padding: 0.4em;">Gate 22 light-element co-production ledger (ELS constraint; hard-coded ceiling stress factors flagged in output)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
+                <td style="padding: 0.4em;">23</td>
+                <td style="padding: 0.4em;"><code>step_23_vmo_massband_remnant.py</code></td>
+                <td style="padding: 0.4em;">Gate 23 VMO mass-band and remnant budget audit</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">3</td>
+                <td style="padding: 0.4em;">24</td>
+                <td style="padding: 0.4em;"><code>step_24_gate9_dh_plateau.py</code></td>
+                <td style="padding: 0.4em;">Gate 9 D/H plateau structure test (expanded 23-system literature sample, error-aware ODR fit, parametric CDDF fold)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">4</td>
+                <td style="padding: 0.4em;">08-E</td>
+                <td style="padding: 0.4em;"><code>step_08_evidence.py</code></td>
+                <td style="padding: 0.4em;">Gate 8 multi-pronged TEP evidence across all sightlines</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">4</td>
+                <td style="padding: 0.4em;">08D</td>
+                <td style="padding: 0.4em;"><code>step_08d_parent_centroid_systematics.py</code></td>
+                <td style="padding: 0.4em;">Gate 8 parent-centroid blend-bias sensitivity (parent velocity perturbed inside the MC loop, $N=100\,000$ MC)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">4</td>
+                <td style="padding: 0.4em;">05-P</td>
+                <td style="padding: 0.4em;"><code>step_05_population_prediction.py</code></td>
+                <td style="padding: 0.4em;">Gate 5 population prediction (Gate 6 forecast)</td>
+                <td style="padding: 0.4em;">~1 s</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">4</td>
                 <td style="padding: 0.4em;">6-III</td>
                 <td style="padding: 0.4em;"><code>step_06_orphan_search.py</code></td>
                 <td style="padding: 0.4em;">Orphan feature search in VPFIT models, direct spectral inspection, and archival SQUAD/KODIAQ search</td>
                 <td style="padding: 0.4em;">~10 s</td>
             </tr>
-            <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-                <td style="padding: 0.4em;">3</td>
+            <tr style="border-bottom: 1px solid #d0d7e0;">
+                <td style="padding: 0.4em;">5</td>
                 <td style="padding: 0.4em;">C2-C4</td>
                 <td style="padding: 0.4em;"><code>secondary_analyses.py</code></td>
-                <td style="padding: 0.4em;">Scaffold freedom (C2), perturbed MC (C3), kinematic test (C4)</td>
+                <td style="padding: 0.4em;">Scaffold freedom (C2), perturbed MC (C3), kinematic test (C4) — per sightline</td>
                 <td style="padding: 0.4em;">~10 min</td>
             </tr>
             <tr style="border-bottom: 1px solid #d0d7e0;">
-                <td style="padding: 0.4em;">4</td>
+                <td style="padding: 0.4em;">6</td>
                 <td style="padding: 0.4em;">Final</td>
-                <td style="padding: 0.4em;"><code>finalize_manuscript_numbers.py</code></td>
-                <td style="padding: 0.4em;">Manuscript number synchronization + SHA-256 checksum manifest</td>
+                <td style="padding: 0.4em;"><code>finalize_manuscript_numbers.py, run_pipeline.py</code></td>
+                <td style="padding: 0.4em;">Manuscript number synchronization, pipeline summary, and post-summary recursive SHA-256 manifest</td>
                 <td style="padding: 0.4em;">~1 s</td>
             </tr>
         </tbody>
@@ -378,22 +483,37 @@ TEP-BBN/
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0;">
             <td style="padding: 0.4em;">Core Gates (Phase 1)</td>
-            <td style="padding: 0.4em;">9</td>
+            <td style="padding: 0.4em;">10</td>
             <td style="padding: 0.4em;">~45 min per sightline</td>
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
-            <td style="padding: 0.4em;">Disformal + Secondary (Phases 2–3)</td>
-            <td style="padding: 0.4em;">14</td>
-            <td style="padding: 0.4em;">~10 min per sightline</td>
+            <td style="padding: 0.4em;">Disformal Transport (Phase 2)</td>
+            <td style="padding: 0.4em;">13</td>
+            <td style="padding: 0.4em;">~1 min</td>
         </tr>
         <tr style="border-bottom: 1px solid #d0d7e0;">
-            <td style="padding: 0.4em;">Finalization (Phase 4)</td>
+            <td style="padding: 0.4em;">Core Ledgers &amp; Audits (Phase 3)</td>
+            <td style="padding: 0.4em;">15</td>
+            <td style="padding: 0.4em;">~1 min</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <td style="padding: 0.4em;">Global Downstream (Phase 4)</td>
+            <td style="padding: 0.4em;">4</td>
+            <td style="padding: 0.4em;">~1 min</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #d0d7e0;">
+            <td style="padding: 0.4em;">Secondary Robustness (Phase 5)</td>
+            <td style="padding: 0.4em;">1</td>
+            <td style="padding: 0.4em;">~10 min per sightline</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
+            <td style="padding: 0.4em;">Finalization (Phase 6)</td>
             <td style="padding: 0.4em;">1</td>
             <td style="padding: 0.4em;">~1 s</td>
         </tr>
         <tr style="border-bottom: 2px solid #4a7fb5; font-weight: 600;">
             <td style="padding: 0.4em;">Total (3 sightlines)</td>
-            <td style="padding: 0.4em;">24</td>
+            <td style="padding: 0.4em;">44</td>
             <td style="padding: 0.4em;">~2 hr</td>
         </tr>
     </table>
@@ -439,7 +559,7 @@ python scripts/run_pipeline.py --n-sims 500
         The pipeline supports multiple D/H absorber sightlines through per-sightline JSON configuration files in <code>configs/sightlines/</code>.
         Each config specifies the data manifest path, VPFIT model file, noise model, absorber redshift, candidate parameter bounds, multi-start initial points, and Monte Carlo settings.
         Three sightlines are currently supported with ingested data: Q1009+2956 (Keck/HIRES, $z=2.5042$), PKS 1937$-$101 (ESPRESSO, $z=3.572$), and J1332$+$0052 (UVES+HIRES, $z=3.421$).
-        Sightlines without ingested data (PKS 1937$-$1009, HS 0105+1619) are automatically skipped with a diagnostic message.
+        Sightlines without ingested data (PKS 1937$-$1009 [an unused B1950 alias config], HS 0105+1619) are automatically skipped with a diagnostic message.
     </p>
 
     <h4>System Requirements</h4>

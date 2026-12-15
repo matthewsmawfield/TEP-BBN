@@ -80,3 +80,6 @@ manuscripts/
 # Internal agent rules (never commit)
 /.dev
 .cursor/
+
+# Cleanup / hygiene rules
+.venv*/

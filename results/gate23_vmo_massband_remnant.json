@@ -1,0 +1,158 @@
+{
+  "step": "step_23_vmo_massband_remnant",
+  "inputs": {
+    "f_VMO": 0.994,
+    "f_ej": 0.5,
+    "R": 0.4,
+    "p_Z_std": 0.01,
+    "Z_eq": 0.0001,
+    "fate_map": "Heger & Woosley 2002 (flagged input)"
+  },
+  "part_A_imf_mass_bands": {
+    "bands": [
+      {
+        "band": "I",
+        "m_lo": 8.0,
+        "m_hi": 40.0,
+        "fate": "core-collapse SN; metals ejected",
+        "z_eject_frac": [
+          0.1,
+          0.3
+        ],
+        "remnant_frac": 0.1,
+        "tep_status": "metal-ejecting",
+        "mass_frac_log_flat_alpha1": 0.016064009012509425,
+        "mass_frac_salpeter_alpha2.35": 0.5035730489705057
+      },
+      {
+        "band": "II",
+        "m_lo": 40.0,
+        "m_hi": 140.0,
+        "fate": "direct collapse; weak/partial ejection",
+        "z_eject_frac": [
+          0.0,
+          0.15
+        ],
+        "remnant_frac": 0.85,
+        "tep_status": "conditionally sequestering",
+        "mass_frac_log_flat_alpha1": 0.0501984972691938,
+        "mass_frac_salpeter_alpha2.35": 0.2363017078020063
+      },
+      {
+        "band": "III",
+        "m_lo": 140.0,
+        "m_hi": 260.0,
+        "fate": "pair-instability SN; complete disruption, no remnant",
+        "z_eject_frac": [
+          0.5,
+          0.9
+        ],
+        "remnant_frac": 0.0,
+        "tep_status": "EXCLUSION WINDOW \u2014 no core to sequester",
+        "mass_frac_log_flat_alpha1": 0.06023772807503666,
+        "mass_frac_salpeter_alpha2.35": 0.08364354701680693
+      },
+      {
+        "band": "IV",
+        "m_lo": 260.0,
+        "m_hi": 2000.0,
+        "fate": "direct collapse to massive remnant",
+        "z_eject_frac": [
+          0.0,
+          0.05
+        ],
+        "remnant_frac": 0.95,
+        "tep_status": "sequestering \u2014 the required VMO band",
+        "mass_frac_log_flat_alpha1": 0.873465838865354,
+        "mass_frac_salpeter_alpha2.35": 0.17645483949917223
+      }
+    ],
+    "metal_budget": {
+      "ceiling": "OBSERVED metal floor Z_obs (external datum), NOT the Gate 6 equilibrium output (issues.md #92)",
+      "obs_metal_floor": {
+        "Z_obs_median": 0.0001,
+        "sigma_log10_dex": 0.3,
+        "note": "flagged observational input: low-metallicity floor the Gate 6 equilibrium is built to reproduce; 0.3 dex covers the documented tracer-to-tracer spread"
+      },
+      "uncertainties": {
+        "p_Z_std": "log-normal, median 0.01, 0.3 dex",
+        "R": "uniform (0.3, 0.5)",
+        "Z_ej_fiducial": 0.4,
+        "mc_draws": 200000
+      },
+      "fiducial_point": {
+        "p_Z_budget_per_astrated": 6e-05,
+        "p_Z_standard_contrib": 6.0000000000000056e-05,
+        "headroom": 0.0,
+        "note": "headroom ~ 0 at the fiducial point is NOT an independent measurement: f_VMO = 0.994 was selected so the equilibrium matches the observed floor. The information content is in the uncertainty propagation below, not the point value."
+      },
+      "metal_floor_implied_f_VMO": {
+        "percentiles_2.5_16_50_84_97.5": [
+          0.9588281679905568,
+          0.9840732609277735,
+          0.9940144525987136,
+          0.9977466201545412,
+          0.9991267349780266
+        ],
+        "helium_compatible_band": [
+          0.975,
+          0.995
+        ],
+        "fraction_of_draws_inside_helium_band": 0.499345,
+        "fraction_of_draws_below_helium_band": 0.072865
+      },
+      "headroom_at_fiducial_f": {
+        "percentiles_2.5_16_50_84_97.5": [
+          -0.0001727797401519807,
+          -6.205919917224472e-05,
+          -1.3218322904447878e-07,
+          6.290870351576976e-05,
+          0.00017701088713164678
+        ],
+        "fraction_draws_negative_headroom": 0.50089,
+        "f_leak_max_84pct_upper": 0.00015822108530123176,
+        "f_leak_max_97.5pct_upper": 0.00044519840827878963
+      }
+    },
+    "verdict_A": "Corrected budget (issues.md #92): the ceiling is the observed metal floor Z_obs = 1e-4 (0.3 dex), an external datum, not the Gate 6 equilibrium output. Two independent observables constrain the same parameter: helium requires f_VMO in [0.975, 0.995] (Gate 6), and the metal floor implies f_VMO = 0.994 [0.959, 0.999] (95%) \u2014 50% of uncertainty draws land inside the helium band, so the two observables select the same high-f_VMO corner rather than one being derived from the other. At the fiducial f = 0.994, headroom is small by selection, not by algebra: the 95% upper bound on metal leakage into the ejecting bands is f_leak < 0.000 (Z_ej = 0.4), and 50% of draws overshoot the floor, meaning lower-f_VMO variants are disfavoured by the floor itself. The PISN band (140-260 M_sun) remains a structural exclusion window on fate-map physics alone (complete disruption leaves no remnant to sequester), independent of the budget arithmetic. The VMO channel is therefore still concentrated above ~260 M_sun (Band IV), but that conclusion now rests on the helium+floor joint constraint and the fate map \u2014 not on a bookkeeping identity."
+  },
+  "part_B_remnant_budget": {
+    "f_lock_per_astration": 0.497,
+    "remnant_mass_rows": [
+      {
+        "E_astr": 1.0,
+        "M_rem_over_M_gas": 0.497,
+        "note": "locked fraction per astration epoch f_lock = 0.497; accumulated over bounded exposure E_astr (convergence p+q>1)"
+      },
+      {
+        "E_astr": 3.0,
+        "M_rem_over_M_gas": 1.491,
+        "note": "locked fraction per astration epoch f_lock = 0.497; accumulated over bounded exposure E_astr (convergence p+q>1)"
+      }
+    ],
+    "constraint_channels": [
+      {
+        "channel": "microlensing (EROS/OGLE/HSC-Subaru)",
+        "range": "strong f_rem <~ 1-10% for ~1e-7-100 M_sun; weak above ~100 M_sun",
+        "applies_to_band": "I-II remnants; Band IV (>260 M_sun) largely unconstrained"
+      },
+      {
+        "channel": "LVK IMBH merger rates",
+        "range": "<~0.1-1 Gpc^-3 yr^-1 for >100 M_sun binary mergers",
+        "applies_to_band": "Band IV merger products \u2014 rate bound, not density bound"
+      },
+      {
+        "channel": "dynamical heating",
+        "range": "halo/wide-binary/GC survival excludes very high compact fractions at 1e3-1e5 M_sun",
+        "applies_to_band": "Band IV if clustered; diffuse distribution relaxes bound"
+      },
+      {
+        "channel": "CMB accretion feedback",
+        "range": "f_compact <~ few % for steadily accreting >100 M_sun objects (model-dependent)",
+        "applies_to_band": "Band IV if accreting; temporal-well sequestration suppresses accretion luminosity"
+      }
+    ],
+    "verdict_B": "Per astration epoch f_lock = 0.497 of processed mass enters temporal-well remnants; over the bounded exposure E_astr ~ 1-3 the accumulated reservoir reaches M_rem/M_gas ~ 0.50-1.49.  For >260 M_sun compact remnants, microlensing bounds are largely absent, LVK bounds constrain merger rates rather than density, and the dominant residual constraints are dynamical heating and CMB accretion feedback \u2014 the latter relaxed because temporal-well sequestration suppresses accretion luminosity.  The locked baryons still gravitate: the reservoir is a candidate contributor to the phantom-mass sector (omega_phi ~ 0.118 in TEP-HC), so the budget is a consistency check in both directions \u2014 it must respect compact-object bounds while supplying, not costing, gravitating mass."
+  },
+  "verdict": "Gate V audit (corrected, issues.md #92).  The VMO channel remains concentrated in Band IV (>~260 M_sun), but the basis is now honest: the observed metal floor and the helium abundance are two independent observables that jointly select the same high-f_VMO corner (metal-floor-implied f_VMO = 0.994 [0.959, 0.999] at 95% vs helium band [0.975, 0.995]; 50% draw overlap); residual metal leakage into ejecting bands is bounded to f_leak < 0.000 at 95% under documented yield/floor uncertainties; and the PISN window is excluded on fate-map physics unless the temporal well precedes pair runaway.  The earlier 'exactly zero headroom' statement was an algebraic identity and is withdrawn.  The remnant reservoir reaches M_rem/M_gas ~ 0.5-1.5 at bounded exposure \u2014 large enough to be a meaningful gravitating reservoir (candidate phantom-mass contribution) and small enough to sit within the weak compact-object bounds that apply above ~100 M_sun."
+}

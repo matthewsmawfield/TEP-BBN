@@ -1,6 +1,5 @@
-v0.6 (Dubai) — 17 October 2026 — Deuterium identifiability rewrite, ambient-bath recombination front, and overconstrained VMO yield closure
+v0.7 (Dubai) — 15 December 2026 — High-redshift QED Planckian thermalization closure and light-element structural audits
 
-- Rewrote the spectroscopic deuterium identifiability analysis with a shared data-quality mask, Student-t likelihood over all finite residuals, and N = 1,000 true-D Monte Carlo injections per sightline across Q1009+2956, PKS 1937-101, and J1332+0052 (unrestricted hydrogen preferred at calibrated p = 0.001, surviving alpha/6)
-- Derived the parameter-free early-universe ambient-bath recombination front from the independent KODIAQ Lyman-limit absorber scaling, predicting z_{tau=1}^pred = 1077.9 (within 0.2% of the exact inversion z_* = 1080.0 at Delta_front = 668.9 n_{b,0}, path Jacobian J(z_*) = 4.15 x 10^7, damping scale ell_D = 1520.7, and acoustic peaks ell = 221.0, 527.1, 811.8)
-- Closed the overconstrained Very Massive Object (VMO) stellar-yield and spallation equilibrium budget (f_VMO = 0.994, Y_eq = 0.2470, D/H_eq = 2.53 x 10^-5, 7Li/H_eq = 1.55 x 10^-10, 3He/H_eq = 9.0 x 10^-6) with corrected matter-frame source coupling rho_* A_{,phi}
-- Synchronized Gate 8 provenance hashes and the shared core library
+- Derived exact Planckian blackbody thermalization in the high-redshift matter-frame plasma (T = T0(1+z)) via double-Compton, bremsstrahlung, and Compton photon-equilibration optical depths exceeding 10^5 across z > 2 x 10^6, satisfying COBE/FIRAS distortion bounds without spatial compression
+- Closed the light-element structural ledger across spallation co-production bounds, Very Massive Object temporal-horizon core sequestration, and the deuterium-plateau absorber-population selection fold
+- Synchronized dual-frame radiative-equilibrium thermodynamics and cross-paper citation versions across the cosmological series

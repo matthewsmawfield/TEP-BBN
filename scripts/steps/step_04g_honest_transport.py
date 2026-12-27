@@ -24,10 +24,10 @@ Key physics (Paper 0, Jakarta):
   In the weak-field limit (Paper 0, section 2.3):
     nabla^2 phi = m_phi^2 phi + (beta_A / M_Pl) S(r) rho_total(r)
     nabla^2 Phi = 4*pi*G*rho_total  (standard Poisson)
-  Dividing and using M_Pl^2 = 1/(8*pi*G):
-    phi / M_Pl = 2 * beta_A * |Phi| / c^2   (unscreened, massless)
+  Dividing and using M_Pl^2 = 1/(8*pi*G) and signed Newtonian potential Phi < 0:
+    phi / M_Pl = 2 * beta_A * Phi / c^2 = +2 * |beta_A| * |Phi| / c^2 > 0   (unscreened, massless, Rule 4)
   So:
-    ln A = beta_A * phi / M_Pl = -2 |Phi| / c^2  (with beta_A = -1)
+    ln A = beta_A * phi / M_Pl = -2 |Phi| / c^2 < 0  (with beta_A = -1, clocks slower in wells)
 
   CRITICAL: the scalar field couples to ALL matter (dark matter + gas).
   The source density rho_total is the host halo density, NOT just the
@@ -88,9 +88,9 @@ def solve_phi(R_cm, M_total_g, m_phi_eV, screening='unscreened',
     The source is the total density profile rho_total(r).
 
     In the weak-field limit:
-      phi / M_Pl = 2 * beta_A * |Phi_grav(r)| / c^2  (unscreened, massless)
-      phi / M_Pl = 2 * beta_A * |Phi_screened(r)| / c^2  (screened)
-      phi / M_Pl = 2 * beta_A * |Phi(r)| * e^{-m*r} / c^2  (massive/Yukawa)
+      phi / M_Pl = 2 * beta_A * Phi_grav(r) / c^2       (unscreened, massless; Phi_grav < 0 => phi > 0)
+      phi / M_Pl = 2 * beta_A * Phi_screened(r) / c^2   (screened)
+      phi / M_Pl = 2 * beta_A * Phi_grav(r) * e^{-m*r} / c^2  (massive/Yukawa)
 
     For a uniform sphere of mass M and radius R:
       |Phi(0)| = 3GM/(2R), |Phi(R)| = GM/R
@@ -380,7 +380,10 @@ def observe_cassini(m_phi_eV, B0, screening='paper29'):
 
     r_trans = G_cgs * M_sun_g / (Phi_half * c_cgs**2)
 
-    # gamma_PPN - 1 (canonical linear source-charge mapping, Paper 0 §7):
+    # Legacy sigma = -1 isotropic conformal PPN diagnostic benchmark (Paper 0 §7 / core/constants.py):
+    # Note: on the canonical sigma = +1 Causal Area Reciprocity matter metric at B = 0,
+    # Psi_sp === Phi_dyn so gamma_PPN - 1 === 0 identically (Paper 0 step_86). The legacy
+    # isotropic diagnostic formula retained below evaluates the stricter sigma = -1 test:
     # gamma - 1 = -2*alpha_0*alpha_eff / (1 + alpha_0*alpha_eff),
     # alpha_eff = S * alpha_0, alpha_0 = sqrt(2)*beta_A (DEF normalization),
     # so alpha_0*alpha_eff = 2*beta_A^2*S and
@@ -754,7 +757,7 @@ def run_honest_transport():
             "conserved_energy": "E = -p_t (Killing vector d_t) gives omega = E / sqrt(-g_tilde_00) = E / (A sqrt(-g_00))",
             "frequency_ratio": "omega_e/omega_c = A_c/A_e (purely conformal, independent of B)",
             "disformal_shapiro": "The disformal term affects Shapiro delay (even in n_hat) but NOT frequency.",
-            "weak_field_solution": "phi/M_Pl = 2*beta_A*|Phi_total|/c^2 (from nabla^2 phi = (beta_A/M_Pl)*rho_total and M_Pl^2 = 1/(8*pi*G))",
+            "weak_field_solution": "phi/M_Pl = 2*beta_A*Phi_total/c^2 = +2*|Phi_total|/c^2 > 0 (signed Phi_total < 0, beta_A = -1, Rule 4; from nabla^2 phi = (beta_A/M_Pl)*rho_total and M_Pl^2 = 1/(8*pi*G))",
             "source_is_total_mass": "The scalar field couples to ALL matter (DM + gas). The host halo mass (10^9-10^12 M_sun) sets the potential, NOT the neutral H mass (~100 M_sun).",
             "velocity_split": "Delta v / c = ln(A_e/A_c) + 0 (conformal + zero disformal) ~ |Phi_halo|/c^2 ~ 10^-8 to 10^-7",
         },

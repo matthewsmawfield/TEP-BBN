@@ -54,7 +54,7 @@ def run_differential_transport():
     m_p = 1.673e-24     # g
     kpc = 3.086e21      # cm
     AU = 1.496e13       # cm
-    M_Pl_g = 2.176e-5   # Planck mass in grams (reduced)
+    M_Pl_red_g = 4.341e-6  # Reduced Planck mass in grams = sqrt(hbar*c/(8*pi*G))
     R_sun = 6.96e10     # solar radius in cm
     M_sun = 1.989e33    # solar mass in g
 
@@ -102,7 +102,10 @@ def run_differential_transport():
     #   Phi(r) = -2*pi*G*rho*(R^2 - r^2/3)  (inside, r < R)
     #   Phi(r) = -G*M/r                      (outside, r > R)
     #
-    # The scalar field is phi = (beta_A / M_Pl) * Phi (in the unscreened regime)
+    # The weak-field scalar equation nabla^2(phi/M_Pl) = (beta_A / M_Pl^2) rho
+    # with reduced Planck mass M_Pl^2 = 1/(8*pi*G) and Poisson nabla^2 Phi = 4*pi*G*rho
+    # gives phi/M_Pl = 2 * beta_A * Phi / c^2 (in the unscreened regime).
+    # For Phi < 0 and beta_A = -1, phi/M_Pl > 0 in wells (Rule 4).
     # Inside the absorber, S_Sigma ~ 1, so the field is unscreened.
 
     def Phi_newton(r):
@@ -113,15 +116,15 @@ def run_differential_transport():
             return -G * M_abs / r
 
     def phi_scalar(r):
-        """Scalar field phi/M_Pl at radius r (dimensionless)."""
-        return beta_A * Phi_newton(r) / (c**2)  # phi/M_Pl = beta_A * Phi/c^2
+        """Scalar field phi/M_Pl at radius r (dimensionless, reduced-M_Pl)."""
+        return 2.0 * beta_A * Phi_newton(r) / (c**2)  # phi/M_Pl = 2*beta_A*Phi/c^2
 
     def grad_phi(r):
-        """Gradient of phi/M_Pl at radius r (1/cm)."""
+        """Gradient of phi/M_Pl at radius r (1/cm, reduced-M_Pl)."""
         if r < R:
-            return beta_A * (4 * np.pi * G * rho * r / 3) / c**2
+            return 2.0 * beta_A * (4 * np.pi * G * rho * r / 3) / c**2
         else:
-            return beta_A * G * M_abs / (r**2 * c**2)
+            return 2.0 * beta_A * G * M_abs / (r**2 * c**2)
 
     # Key values
     phi_core = phi_scalar(0)        # phi at center

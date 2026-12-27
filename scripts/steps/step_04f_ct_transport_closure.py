@@ -68,7 +68,7 @@ def run_ct_transport_closure():
     m_p = 1.673e-24     # g
     kpc = 3.086e21      # cm
     AU = 1.496e13       # cm
-    M_Pl_g = 2.176e-5   # Planck mass in grams (reduced)
+    M_Pl_red_g = 4.341e-6  # Reduced Planck mass in grams = sqrt(hbar*c/(8*pi*G))
     hbar = 1.055e-27    # erg*s
     eV = 1.602e-12      # erg
 

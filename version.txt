@@ -1,5 +1,4 @@
-v0.7 (Dubai) — 15 December 2026 — High-redshift QED Planckian thermalization closure and light-element structural audits
+v0.8 (Dubai) — 27 December 2026 — Formalism cross-reference alignment and layout standardization
 
-- Derived exact Planckian blackbody thermalization in the high-redshift matter-frame plasma (T = T0(1+z)) via double-Compton, bremsstrahlung, and Compton photon-equilibration optical depths exceeding 10^5 across z > 2 x 10^6, satisfying COBE/FIRAS distortion bounds without spatial compression
-- Closed the light-element structural ledger across spallation co-production bounds, Very Massive Object temporal-horizon core sequestration, and the deuterium-plateau absorber-population selection fold
-- Synchronized dual-frame radiative-equilibrium thermodynamics and cross-paper citation versions across the cosmological series
+- Aligned disformal-branch exclusions, ambient-lapse self-consistency framing, and thermalization cross-references with Paper 0 (Jakarta) and Paper 27 (Thika).
+- Corrected section-boundary structure between the Discussion and Conclusion and standardized equation boxing and numbering throughout.

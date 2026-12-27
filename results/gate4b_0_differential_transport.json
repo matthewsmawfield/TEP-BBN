@@ -12,11 +12,11 @@
     "A_env_target": 8995.856759345972
   },
   "conformal_differential": {
-    "delta_phi_ec": -4.875864103156564e-09,
-    "delta_ln_A_conf": 4.875864103156564e-09,
-    "dv_conf_diff_kms": 0.001461784058126338,
-    "ratio_to_conformal_shift": 0.1666666666666667,
-    "result": "Conformal differential is ~1/3 of conformal shift. Standard scalar-tensor CANNOT produce 10^4 amplification."
+    "delta_phi_ec": -9.751728206313128e-09,
+    "delta_ln_A_conf": 9.751728206313128e-09,
+    "dv_conf_diff_kms": 0.002923568116252676,
+    "ratio_to_conformal_shift": 0.3333333333333334,
+    "result": "Conformal differential is ~1/3 of conformal shift. Static spatial perturbative channels excluded (Gate 4B-II)."
   },
   "disformal_transport": {
     "model": "Path-dependent integral of (grad_phi_perp)^2 along photon chord",

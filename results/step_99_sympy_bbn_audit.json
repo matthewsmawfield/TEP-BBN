@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-27T13:53:16.390694+00:00",
+  "paper": "TEP-BBN (Paper 29)",
+  "all_passed": true,
+  "audits": {
+    "audit_1_thermal_planckian_invariance": {
+      "I_obs": "2*h*nu_obs**3/(c**2*(exp(h*nu_obs*zp1/(T_em*k_B)) - 1))",
+      "B_obs": "2*h*nu_obs**3/(c**2*(exp(h*nu_obs*zp1/(T_em*k_B)) - 1))",
+      "difference": 0,
+      "verified": true
+    },
+    "audit_2_uniform_sphere_conformal_ratio": {
+      "u_core": "3*G*M/(R*c**2)",
+      "u_surface": "2*G*M/(R*c**2)",
+      "edge_minus_core_ratio": "-1/3",
+      "rule4_positive_in_well": true,
+      "verified": true
+    },
+    "audit_3_ambient_lapse_and_thermal_scaling": {
+      "f_at_0": 1,
+      "f_at_oo": 0,
+      "strictly_decreasing_for_x_gt_0_and_Cu_lt_1": true,
+      "unique_positive_ambient_root_guaranteed": true,
+      "eta_b_static_thermal_replenishment_scaling": "eta_b(z) = eta_b_0 * (1+z)^(-3)",
+      "verified": true
+    },
+    "audit_4_optical_depth_horizon_divergence": {
+      "divergence_s_eq_1": "oo",
+      "divergence_s_eq_half": "oo",
+      "convergence_s_eq_2": "eta_0*n_e0",
+      "boundary_condition": "s <= 1 guarantees infinite optical depth without physical wall",
+      "verified": true
+    }
+  }
+}

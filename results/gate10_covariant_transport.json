@@ -1118,28 +1118,43 @@
         "ambient_self_consistency": [
           {
             "id": "Q1009+2956",
-            "u_ambient": 0.9999706196843706,
-            "one_minus_u": 2.938031562937926e-05,
+            "u_ambient_conformal": 0.9999706196843706,
+            "one_minus_u_conformal": 2.938031562937926e-05,
             "presented_1pz_at_conformal_placement": 646.4882809983843,
-            "required_phi_bar_for_observed_z": -3.963630573066606
+            "C_norm": 1.0000110632457424,
+            "required_phi_bar_for_observed_z": 0.16706864042002892,
+            "u_ambient_self_consistent": 0.8862539807424711,
+            "lapse_equation_residual": 2.7755575615628914e-17,
+            "dv_pred_self_consistent_kms": -0.049715297934401693,
+            "dv_obs_kms": -78.9
           },
           {
             "id": "PKS1937-101",
-            "u_ambient": 0.9999923271710816,
-            "one_minus_u": 7.672828918448005e-06,
+            "u_ambient_conformal": 0.9999923271710816,
+            "one_minus_u_conformal": 7.672828918448005e-06,
             "presented_1pz_at_conformal_placement": 1650.549161586087,
-            "required_phi_bar_for_observed_z": -4.368961844859165
+            "C_norm": 1.0000110632457428,
+            "required_phi_bar_for_observed_z": 0.19085531562944583,
+            "u_ambient_self_consistent": 0.9299251176330485,
+            "lapse_equation_residual": 6.938893903907228e-18,
+            "dv_pred_self_consistent_kms": -0.1036524402377687,
+            "dv_obs_kms": -76.0
           },
           {
             "id": "J1332+0052",
-            "u_ambient": 0.9999905755575119,
-            "one_minus_u": 9.42444248808183e-06,
+            "u_ambient_conformal": 0.9999905755575119,
+            "one_minus_u_conformal": 9.42444248808183e-06,
             "presented_1pz_at_conformal_placement": 1440.1001003169913,
-            "required_phi_bar_for_observed_z": -4.299736074574862
+            "C_norm": 1.000011063245743,
+            "required_phi_bar_for_observed_z": 0.18774658745642894,
+            "u_ambient_self_consistent": 0.9255210433652878,
+            "lapse_equation_residual": 6.245004513516506e-17,
+            "dv_pred_self_consistent_kms": -0.4312080955792578,
+            "dv_obs_kms": -118.0
           }
         ],
-        "ambient_self_consistent": false,
-        "ambient_exclusion_note": "u(phi) ~ exp(delta phi) makes the ambient boundary factor near-critical whenever the well is near-critical; the matter-metric map 1+z = N(0)/N(phibar) then requires phi_bar < 0 for the observed absorber redshifts, so the tracked-criticality branch is excluded by the ambient-lapse self-consistency requirement (issue 29-1)."
+        "ambient_self_consistent": true,
+        "ambient_exclusion_note": "Solving the exact field-dependent lapse equation exp(-2x)(1-u(x))=(1+z)^-2 yields positive Lorentzian ambient roots phi_bar = +0.167, +0.191, +0.188 (u_sc = 0.886-0.930), removing the spurious negative-field exclusion produced by freezing u_amb. However, at those self-consistent positive roots the unmodulated B(phi) velocity displacements drop to -0.05 to -0.43 km/s (2-3 orders below the observed -76 to -118 km/s), and under Paper 0 v0.20 canonical transverse-disformal subtraction the homogeneous temporal-disformal lapse contribution cancels identically (Upsilon_lapse^IGM=0); reproducing large absorber shifts therefore requires environmental modulation or transverse-gradient transport rather than a bare homogeneous lapse."
       }
     }
   },

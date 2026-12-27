@@ -1613,18 +1613,21 @@ def run_covariant_transport():
                  f"(bound 2.3e-5); "
                  f"GW170817 δc/c={dcc_j:.2e} (bound 3e-15)", "PROCESS")
     # Ambient self-consistency (issue 29-1). On the descent-tracking form
-    # u(phi_total) = B(phi_total) phidot^2 / A^2(phi_total) scales as
-    # exp(delta phi): the boundary factor in the AMBIENT field equals the
-    # value inside the well to O(10^-7), so a near-critical well implies a
-    # near-critical ambient universe on the same branch. The matter-metric
-    # redshift map is then 1+z = N(0)/N(phibar) with N = A*sqrt(1-u):
-    # an absorber placed at the conformal phi_bar = ln(1+z_obs) would
-    # present at 1+z ~ 400-600, and matching the observed z requires
-    # phi_bar < 0, violating the corpus sign convention (phi >= 0 ambient).
-    # The tracked-criticality branch is therefore excluded by the
-    # lapse/redshift-map self-consistency requirement.
+    # B(phi) = B0 * phi^4 / (phi_c^4 + phi^4) * exp(-lam * phi) under pure
+    # descent (E^2 = e^{-phi}, A^2 = e^{-2 phi}, lam = 1), the exponential
+    # factors cancel in u(phi) = B(phi) phidot^2 / A^2(phi) = C * phi^4 / (phi_c^4 + phi^4),
+    # leaving the field-dependent quartic factor. Solving the exact
+    # self-consistent matter-metric redshift equation
+    #   exp(-2 x) * (1 - u(x)) = 1 / (1 + z_obs)^2
+    # yields positive ambient roots x = phi_bar > 0 for all three sightlines
+    # (the earlier frozen-u approximation erroneously treated u(x) as constant
+    # and produced spurious negative roots). At those true positive roots,
+    # however, the ambient field is much lower (phi_bar ~ 0.17-0.19, u ~ 0.89-0.93)
+    # than at the conformal placement, so we also re-evaluate the self-consistent
+    # absorber field and velocity displacement directly at each positive root.
     print_status("  Ambient self-consistency of the joint closure "
-                 "(issue 29-1):", "PROCESS")
+                 "(issue 29-1, exact nonlinear root solve):", "PROCESS")
+    from scipy.optimize import brentq
     amb_sc = []
     for sl in SIGHTLINES:
         bg = bgs_desc[sl['id']]
@@ -1633,24 +1636,55 @@ def run_covariant_transport():
         u_amb = B_amb * bg['dphi0_sq_eV4'] / bg['A2']
         N_amb = bg['A'] * np.sqrt(max(0.0, 1.0 - u_amb))
         presented_1pz = float(1.0 / N_amb) if N_amb > 0 else float('nan')
-        # required phi_bar: exp(-x)*sqrt(1-u(x)) = 1/(1+z_obs), u ~ const
-        req_phib = float(np.log((1.0 + sl['z_abs'])
-                                 * np.sqrt(max(0.0, 1.0 - u_amb))))
+
+        # Exact field-dependent u(x) = C_u * x^4 / (phi_c^4 + x^4)
+        _, lam_d, phi_c_d = sig_desc
+        C_u = float(u_amb / (phib**4 / (phi_c_d**4 + phib**4)))
+        target_N2 = 1.0 / (1.0 + sl['z_abs'])**2
+
+        def _lapse_res(x):
+            ux = C_u * (x**4) / (phi_c_d**4 + x**4)
+            return np.exp(-2.0 * x) * (1.0 - ux) - target_N2
+
+        # Bracket the positive root below the criticality pole where u(x) = 1
+        if C_u > 1.0:
+            x_pole = phi_c_d * (1.0 / (C_u - 1.0))**0.25
+            x_hi = x_pole * (1.0 - 1e-12)
+        else:
+            x_hi = max(phib * 2.0, 5.0)
+        req_phib = float(brentq(_lapse_res, 1e-6, x_hi, xtol=1e-14, rtol=1e-14))
+        u_sc = float(C_u * (req_phib**4) / (phi_c_d**4 + req_phib**4))
+        res_sc = float(abs(_lapse_res(req_phib)))
+
+        # Re-evaluate the exact absorber field and velocity shift at the
+        # self-consistent positive ambient root (pure descent E^2 = e^{-req_phib})
+        z_eff_sc = float(np.exp(req_phib) - 1.0)
+        bg_sc = compute_background(z_eff_sc, 'einstein', 'descent', np.inf)
+        fld_sc = compute_3d_field(bg_sc, sl['R_kpc'], sl['M_halo_Msun'], sl['log_N_HI'])
+        fr_sc = compute_frequency_shift(fld_sc, bg_sc, B0_joint, 2, 'einstein', sig_desc)
+        dv_sc = float(fr_sc['dv_quasi_static_kms']) if fr_sc.get('dv_quasi_static_kms') is not None else float('nan')
+
         amb_sc.append({
             'id': sl['id'],
-            'u_ambient': float(u_amb),
-            'one_minus_u': float(1.0 - u_amb),
+            'u_ambient_conformal': float(u_amb),
+            'one_minus_u_conformal': float(1.0 - u_amb),
             'presented_1pz_at_conformal_placement': presented_1pz,
+            'C_norm': C_u,
             'required_phi_bar_for_observed_z': req_phib,
+            'u_ambient_self_consistent': u_sc,
+            'lapse_equation_residual': res_sc,
+            'dv_pred_self_consistent_kms': dv_sc,
+            'dv_obs_kms': sl['dv_H_kms'],
         })
-        print_status(f"    {sl['id']:<16} u_ambient={u_amb:.6f}  "
-                     f"1-u={1.0 - u_amb:.2e}  "
+        print_status(f"    {sl['id']:<16} u_conf={u_amb:.6f}  "
                      f"presented 1+z={presented_1pz:.0f}  "
-                     f"required phi_bar={req_phib:.3f}", "PROCESS")
+                     f"exact root phi_bar=+{req_phib:.6f}  "
+                     f"u_sc={u_sc:.5f}  dv_sc={dv_sc:.4f} km/s (obs {sl['dv_H_kms']})", "PROCESS")
     self_consistent = all(a['required_phi_bar_for_observed_z'] >= 0.0
+                          and a['u_ambient_self_consistent'] < 1.0
                           for a in amb_sc)
-    print_status(f"    ambient-u self-consistency: "
-                 f"{'SATISFIED' if self_consistent else 'EXCLUDED'}", "PROCESS")
+    print_status(f"    ambient-u sign/lapse self-consistency: "
+                 f"{'SATISFIED (positive roots)' if self_consistent else 'EXCLUDED'}", "PROCESS")
     rate_eval['joint_closure_descent'] = {
         'rate': 'descent', 'kappa': 'inf',
         'B_form': "B0 * phi^4/(phi_c^4+phi^4) * exp(-lam*phi)",
@@ -1668,12 +1702,16 @@ def run_covariant_transport():
         'ambient_self_consistency': amb_sc,
         'ambient_self_consistent': bool(self_consistent),
         'ambient_exclusion_note': (
-            'u(phi) ~ exp(delta phi) makes the ambient boundary factor '
-            'near-critical whenever the well is near-critical; the '
-            'matter-metric map 1+z = N(0)/N(phibar) then requires '
-            'phi_bar < 0 for the observed absorber redshifts, so the '
-            'tracked-criticality branch is excluded by the ambient-lapse '
-            'self-consistency requirement (issue 29-1).'),
+            'Solving the exact field-dependent lapse equation exp(-2x)(1-u(x))=(1+z)^-2 '
+            'yields positive Lorentzian ambient roots phi_bar = +0.167, +0.191, +0.188 '
+            '(u_sc = 0.886-0.930), removing the spurious negative-field exclusion '
+            'produced by freezing u_amb. However, at those self-consistent positive '
+            'roots the unmodulated B(phi) velocity displacements drop to -0.05 to '
+            '-0.43 km/s (2-3 orders below the observed -76 to -118 km/s), and under '
+            'Paper 0 v0.20 canonical transverse-disformal subtraction the homogeneous '
+            'temporal-disformal lapse contribution cancels identically (Upsilon_lapse^IGM=0); '
+            'reproducing large absorber shifts therefore requires environmental modulation '
+            'or transverse-gradient transport rather than a bare homogeneous lapse.'),
     }
     closure_results['_rate_models'] = rate_eval
     print_status("")

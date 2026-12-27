@@ -19,7 +19,7 @@
     "conserved_energy": "E = -p_t (Killing vector d_t) gives omega = E / sqrt(-g_tilde_00) = E / (A sqrt(-g_00))",
     "frequency_ratio": "omega_e/omega_c = A_c/A_e (purely conformal, independent of B)",
     "disformal_shapiro": "The disformal term affects Shapiro delay (even in n_hat) but NOT frequency.",
-    "weak_field_solution": "phi/M_Pl = 2*beta_A*|Phi_total|/c^2 (from nabla^2 phi = (beta_A/M_Pl)*rho_total and M_Pl^2 = 1/(8*pi*G))",
+    "weak_field_solution": "phi/M_Pl = 2*beta_A*Phi_total/c^2 = +2*|Phi_total|/c^2 > 0 (signed Phi_total < 0, beta_A = -1, Rule 4; from nabla^2 phi = (beta_A/M_Pl)*rho_total and M_Pl^2 = 1/(8*pi*G))",
     "source_is_total_mass": "The scalar field couples to ALL matter (DM + gas). The host halo mass (10^9-10^12 M_sun) sets the potential, NOT the neutral H mass (~100 M_sun).",
     "velocity_split": "Delta v / c = ln(A_e/A_c) + 0 (conformal + zero disformal) ~ |Phi_halo|/c^2 ~ 10^-8 to 10^-7"
   },
